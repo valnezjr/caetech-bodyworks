@@ -1,5 +1,24 @@
 # Decisões
 
+## 2026-11-30 · Arcos de roda no Geometry Lab 0.2
+
+Fonte: continuidade autorizada pelo Valnez nesta conversa e fase zero do PDF V0.8.
+
+- Gerador dedicado de caixas de roda; sem motor de booleanas genérico. Estações amostradas no contorno circular e junto às seções do loft, com pernas verticais até a base.
+- Recorte lateral com retorno interno e parede até o piso central. As quatro caixas compartilham raio e profundidade e acompanham os eixos em `±entre-eixos/2`.
+- Vértices colapsados são soldados; as junções entre estações coplanares recebem subdivisão das arestas colineares. Faces degeneradas não são emitidas.
+- `.caebody` V2 inclui `wheelArches`. Leitura de V1 migra sem recortar a carroceria; a gravação seguinte usa V2. A abertura não modifica o arquivo original.
+- Arcos incompatíveis com balanços, altura ou região central são suspensos com aviso. A autoria continua disponível e o GLB fica bloqueado até correção ou desativação.
+- A viewport recebe os buffers já calculados pelo workspace e evita gerar malha novamente ao trocar seleção ou material.
+- Iluminação reduzida para melhorar a leitura dos volumes. Rodas de referência seguem a largura local nas posições dos eixos.
+- Retornos e paredes das caixas usam o material `Wheelwell` escuro na prévia e no GLB. Triângulos são agrupados em duas regiões de material na renderização/exportação; o contrato de materiais do SDK continua pendente.
+
+Verificação: testes de fechamento, orientação, simetria e recuo efetivo das paredes;
+matriz de raio/profundidade/resolução; regeneração após alteração de entre-eixos;
+migração de arquivos antigos; fluxo de controles, alerta e bloqueio de exportação;
+GLB no Chromium e no Electron. Compatibilidade com Automation e correspondência de
+vértices para morphs continuam pendentes.
+
 ## 2026-11-30 · Primeiro laboratório desktop
 
 Fonte: autorização do Valnez para iniciar o desenvolvimento nesta conversa e PDF V0.8.

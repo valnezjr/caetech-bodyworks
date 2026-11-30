@@ -10,13 +10,14 @@ export interface Section {
 
 export interface Project {
   format: 'caetech-bodyworks';
-  version: 1;
+  version: 2;
   units: 'mm';
   axes: 'X-longitudinal_Y-up_Z-lateral';
   name: string;
   length: number;
   wheelbase: number;
   floor: number;
+  wheelArches: { enabled: boolean; radius: number; depth: number };
   sections: Section[];
 }
 
@@ -31,9 +32,10 @@ export function createProject(): Project {
     ['Traseira', 1, 1500, 760, 620, .78],
   ] as const;
   return {
-    format: 'caetech-bodyworks', version: 1, units: 'mm',
+    format: 'caetech-bodyworks', version: 2, units: 'mm',
     axes: 'X-longitudinal_Y-up_Z-lateral', name: 'Estudo 01',
     length: 4400, wheelbase: 2700, floor: 260,
+    wheelArches: { enabled: true, radius: 380, depth: 240 },
     sections: rows.map(([name, t, width, roof, shoulder, roofRatio], i) => ({
       id: `section-${i + 1}`, name, t, width, roof, shoulder, roofRatio,
     })),
@@ -57,10 +59,16 @@ function label(value: unknown, field: string): string {
 // Reconstrói apenas os campos conhecidos; arquivos nunca são mesclados ao estado.
 export function parseProject(input: unknown): Project {
   const p = record(input);
-  if (p.format !== 'caetech-bodyworks' || p.version !== 1 || p.units !== 'mm' || p.axes !== 'X-longitudinal_Y-up_Z-lateral')
+  if (p.format !== 'caetech-bodyworks' || ![1,2].includes(p.version as number) || p.units !== 'mm' || p.axes !== 'X-longitudinal_Y-up_Z-lateral')
     throw new Error('Formato, versão ou convenção de eixos não suportados.');
   const length = number(p.length, 2500, 6500, 'Comprimento');
   const floor = number(p.floor, 150, 450, 'Base da carroceria');
+  // A V1 não tinha recortes: migrar sem alterar a forma salva pelo usuário.
+  const arches = p.version === 1 ? { enabled: false, radius: 380, depth: 240 } : record(p.wheelArches);
+  if (typeof arches.enabled !== 'boolean') throw new Error('Ativação dos arcos inválida.');
+  const wheelArches = { enabled: arches.enabled,
+    radius: number(arches.radius,340,500,'Raio dos arcos'),
+    depth: number(arches.depth,100,400,'Profundidade dos arcos') };
   if (!Array.isArray(p.sections) || p.sections.length < 4 || p.sections.length > 40)
     throw new Error('O projeto precisa ter entre 4 e 40 seções.');
   const sections = p.sections.map((value, i) => {
@@ -78,8 +86,8 @@ export function parseProject(input: unknown): Project {
   if (sections.some((s, i) => i > 0 && s.t - sections[i - 1].t < .015 - 1e-9))
     throw new Error('As seções precisam estar ordenadas e separadas.');
   return {
-    format: 'caetech-bodyworks', version: 1, units: 'mm', axes: 'X-longitudinal_Y-up_Z-lateral',
-    name: label(p.name, 'Projeto'), length, floor,
+    format: 'caetech-bodyworks', version: 2, units: 'mm', axes: 'X-longitudinal_Y-up_Z-lateral',
+    name: label(p.name, 'Projeto'), length, floor, wheelArches,
     wheelbase: number(p.wheelbase, 1400, length - 600, 'Entre-eixos'), sections,
   };
 }

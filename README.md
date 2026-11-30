@@ -1,4 +1,4 @@
-# Caetech Bodyworks · Geometry Lab 0.1
+# Caetech Bodyworks · Geometry Lab 0.2
 
 Primeiro protótipo desktop de autoria de carrocerias paramétricas. Funciona localmente,
 sem conta e sem serviços remotos. Referência de produto: `~/Downloads/Caetech_Bodyworks_v0.8.pdf`.
@@ -26,7 +26,13 @@ Para uma prévia no navegador: `npm run dev:web` (abrir o endereço exibido no t
 3. Mude comprimento, entre-eixos e posição das seções. As extremidades permanecem fixas.
 4. Teste as vistas 3D, lateral, superior e frontal e os modos Clay, Reflexos e Wireframe.
 5. Insira uma seção entre duas existentes ou exclua uma seção interna.
-6. Salve em `.caebody`, feche e reabra para continuar a edição. Exporte GLB para inspecionar a malha em outro editor.
+6. Abra **Arcos de roda** na coluna esquerda para ativar os recortes e editar raio e profundidade. Desative as rodas de referência para inspecionar as aberturas.
+7. Salve em `.caebody`, feche e reabra para continuar a edição. Exporte GLB para inspecionar a malha em outro editor.
+
+Novos estudos iniciam com os quatro arcos ativos, vinculados ao entre-eixos. Arquivos V1
+da primeira preview migram para V2 com arcos desativados, preservando a forma anterior.
+Uma combinação de proporções incompatível suspende os recortes e exibe o motivo; a malha
+base continua visível e editável, e a exportação é bloqueada até corrigir ou desativar os arcos.
 
 Arraste para orbitar em 3D; botão direito para mover; rolagem para zoom.
 Nas vistas ortográficas, o arraste move a câmera.
@@ -43,14 +49,20 @@ No navegador, Salvar gera um download; no desktop, abre o diálogo nativo de des
 - Edição de proporções, teto, ombro, largura e posição longitudinal.
 - Salvar e reabrir parâmetros, histórico reversível e recuperação local.
 - Malha fechada com índices válidos, UVs de laboratório e exportação GLB em metros.
+- Quatro caixas de roda com contorno circular, pernas verticais, retorno interno e profundidade ajustável; regeneração ao alterar proporções e entre-eixos.
 - Viewport e operações de arquivo funcionando no Electron no ambiente Linux atual.
 
-Ainda não há arcos de roda, vidros, morphs, extração de painéis, FBX, bridge Blender,
+Ainda não há vidros, morphs, extração de painéis, FBX, bridge Blender,
 integração com SDK ou cooking. As rodas são apenas referências e não são exportadas.
-O corpo ainda cruza as referências de rodas; as aberturas serão uma etapa geométrica própria.
+Os arcos compartilham raio e profundidade entre eixos; os pneus de referência têm raio fixo de 330 mm.
+As paredes internas usam material `Wheelwell` escuro para distinguir a profundidade na prévia e no GLB.
+Ainda não há acabamento de borda com raio, flare ou avaliação de interferência dos pneus.
+O retorno inferior permanece dentro do envelope original da carroceria.
 O perfil transversal usa segmentos lineares e a interpolação longitudinal usa Hermite monotônica.
 UVs atuais servem para inspeção; a costura e a parametrização exigidas pelo jogo não estão implementadas.
 O validador não detecta auto-interseções nem certifica compatibilidade com o Automation.
+As contagens e índices da malha derivada podem mudar ao regenerar arcos; correspondência
+de vértices para morphs ainda não é um contrato implementado.
 Windows e outras distribuições Linux ainda precisam de teste; não há instalador distribuível.
 
 ## Verificação

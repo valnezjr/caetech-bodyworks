@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildMesh, validateMesh } from '../src/core/geometry.ts';
+import { buildMesh, sampleSection, validateMesh, wheelArchIssues } from '../src/core/geometry.ts';
 import { createProject, insertSection, parseProject, readProject, serializeProject } from '../src/core/project.ts';
 import * as H from '../src/core/history.ts';
 
@@ -8,7 +8,7 @@ test('projeto portátil preserva exatamente parâmetros e IDs',()=>{
   const p=createProject();
   assert.deepEqual(readProject(serializeProject(p)),p);
   assert.throws(()=>readProject('{'));
-  assert.throws(()=>parseProject({...p,version:2}));
+  assert.throws(()=>parseProject({...p,version:99}));
   assert.throws(()=>parseProject({...p,units:'m'}));
   assert.throws(()=>parseProject({...p,length:Infinity}));
   assert.throws(()=>parseProject({...p,sections:p.sections.map(s=>({...s,id:'duplicado'}))}));
@@ -68,4 +68,61 @@ test('arraste é uma operação reversível e nova edição descarta o refazer',
   assert.equal(h.future.length,0);
   assert.equal(H.redo(h).present.length,4700);
   h=H.begin(h);h=H.commit(h);assert.equal(h.past.length,1);
+});
+
+test('projetos V1 migram sem adicionar recortes à forma anterior',()=>{
+  const p=createProject(),{wheelArches,...old}=p;
+  const migrated=parseProject({...old,version:1});
+  assert.equal(migrated.version,2);assert.equal(migrated.wheelArches.enabled,false);
+  assert.deepEqual(migrated.sections,p.sections);
+  assert.deepEqual(buildMesh(migrated),buildMesh({...p,wheelArches:{...wheelArches,enabled:false}}));
+  assert.throws(()=>parseProject({...p,wheelArches:{...wheelArches,enabled:'sim'}}));
+  assert.throws(()=>parseProject({...p,wheelArches:{...wheelArches,depth:NaN}}));
+});
+
+// Interseção com raio lateral: a caixa tem que recuar a superfície, não só
+// sobrepor uma forma de arco sobre a carroceria intacta.
+function outerZ(mesh:ReturnType<typeof buildMesh>,x:number,y:number): number {
+  const hits:number[]=[];
+  for(let i=0;i<mesh.indices.length;i+=3) {
+    const [a,b,c]=Array.from(mesh.indices.slice(i,i+3)).map(id=>Array.from(mesh.positions.slice(id*3,id*3+3)));
+    const denominator=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);
+    if(Math.abs(denominator)<1e-12) continue;
+    const u=((b[1]-c[1])*(x-c[0])+(c[0]-b[0])*(y-c[1]))/denominator;
+    const v=((c[1]-a[1])*(x-c[0])+(a[0]-c[0])*(y-c[1]))/denominator;
+    if(u>=-1e-6&&v>=-1e-6&&u+v<=1+1e-6) hits.push(u*a[2]+v*b[2]+(1-u-v)*c[2]);
+  }
+  return Math.max(...hits);
+}
+
+test('quatro caixas recuam a superfície e acompanham os eixos',()=>{
+  const p=createProject(),m=buildMesh(p),solid=buildMesh({...p,wheelArches:{...p.wheelArches,enabled:false}});
+  assert.deepEqual(wheelArchIssues(p),[]);
+  assert.equal(m.regions?.length,m.indices.length/3);
+  assert.ok(m.regions?.includes(1));
+  for(const wheelbase of [2200,2700,3100]) {
+    const changed={...p,wheelbase},arched=buildMesh(changed),plain=buildMesh({...changed,wheelArches:{...p.wheelArches,enabled:false}});
+    assert.deepEqual(validateMesh(arched),[]);
+    for(const x of [-wheelbase/2000,wheelbase/2000]) {
+      assert.ok(outerZ(plain,x,.5)-outerZ(arched,x,.5)>.20,'a parede interna fica ao menos 200 mm atrás da lateral');
+      assert.ok(Math.abs(outerZ(plain,x,.8)-outerZ(arched,x,.8))<.003,'a superfície acima do arco é preservada');
+    }
+  }
+  assert.ok(outerZ(solid,-1.35,.5)-outerZ(m,-1.35,.5)>.20);
+  assert.equal(sampleSection(p,0).width,p.sections[0].width);
+  assert.equal(sampleSection(p,1).width,p.sections.at(-1)!.width);
+});
+
+test('arcos regeneram nos limites de raio e profundidade sem abrir a malha',()=>{
+  for(const radius of [340,380,500]) for(const depth of [100,240,400]) for(const subdivisions of [1,6,12]) {
+    const p=createProject();p.wheelArches={enabled:true,radius,depth};
+    // O teto pode ser baixo demais para o maior arco na base do para-brisa.
+    p.sections=p.sections.map(s=>({...s,roof:Math.max(s.roof,1000)}));
+    assert.deepEqual(wheelArchIssues(p),[]);
+    assert.deepEqual(validateMesh(buildMesh(p,subdivisions)),[],`raio ${radius}, profundidade ${depth}, resolução ${subdivisions}`);
+  }
+  const p=createProject();p.length=3000;p.wheelbase=2400;
+  assert.match(wheelArchIssues(p).join(' '),/balanços/);
+  const narrow=createProject();narrow.sections=narrow.sections.map(s=>({...s,width:500}));
+  assert.match(wheelArchIssues(narrow).join(' '),/central/);
 });

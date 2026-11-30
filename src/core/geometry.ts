@@ -1,7 +1,8 @@
 import { parseProject } from './project.ts';
 import type { Project, Section } from './project.ts';
+import { buildArchedMesh, wheelArchIssues as checkArches } from './wheel-arches.ts';
 
-export interface MeshData { positions: Float32Array; indices: Uint32Array; uv: Float32Array; ringSize: number; rings: number }
+export interface MeshData { positions: Float32Array; indices: Uint32Array; uv: Float32Array; ringSize: number; rings: number; regions?: Uint8Array }
 type Point = [number, number, number];
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
@@ -29,9 +30,21 @@ export function sectionPoints(p: Project, s: Section): Point[] {
   return [...half, ...half.slice(1, -1).reverse().map(([x,y,z]): Point => [x,y,-z])];
 }
 
+export function sampleSection(p:Project,t:number): Section {
+  const index=Math.min(p.sections.length-2,Math.max(0,p.sections.findIndex((s,i)=>i<p.sections.length-1&&t>=s.t&&t<=p.sections[i+1].t)));
+  const a=p.sections[index],b=p.sections[index+1],u=Math.max(0,Math.min(1,(t-a.t)/(b.t-a.t)));
+  const s:Section={...a,t,width:interpolate(p.sections,index,u,'width'),roof:interpolate(p.sections,index,u,'roof'),
+    shoulder:interpolate(p.sections,index,u,'shoulder'),roofRatio:interpolate(p.sections,index,u,'roofRatio')};
+  s.shoulder=Math.max(p.floor+60,Math.min(s.roof-40,s.shoulder));
+  return s;
+}
+
+export function wheelArchIssues(p:Project): string[] { return checkArches(p,t=>sampleSection(p,t)); }
+
 export function buildMesh(project: Project, subdivisions = 6): MeshData {
   const p = parseProject(project);
   if (!Number.isInteger(subdivisions) || subdivisions < 1 || subdivisions > 32) throw new Error('Resolução inválida.');
+  if(p.wheelArches.enabled&&!wheelArchIssues(p).length) return buildArchedMesh(p,subdivisions,t=>sampleSection(p,t));
   const ringSize = 36, rings = (p.sections.length - 1)*subdivisions + 1;
   const positions: number[] = [], uv: number[] = [], indices: number[] = [];
   for (let r = 0; r < rings; r++) {
@@ -70,6 +83,8 @@ export function validateMesh(m: MeshData): string[] {
   const errors: string[] = [], edges = new Map<string, number>();
   if ([...m.positions, ...m.uv].some(v => !Number.isFinite(v))) errors.push('Coordenadas não finitas.');
   if (m.uv.length !== m.positions.length/3*2) errors.push('Quantidade de UVs inválida.');
+  if (m.regions && m.regions.length !== m.indices.length/3) errors.push('Quantidade de regiões inválida.');
+  if (m.regions && m.regions.some(region=>region>1)) errors.push('Região de material desconhecida.');
   for (let i=0; i<m.indices.length; i+=3) {
     const ids = [m.indices[i],m.indices[i+1],m.indices[i+2]];
     if (ids.some(v => v >= m.positions.length/3)) { errors.push('Índice fora da malha.'); break; }

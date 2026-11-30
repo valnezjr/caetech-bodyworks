@@ -46,7 +46,7 @@ app.whenReady().then(() => {
   handle('project:save', async (name, text) => {
     if (typeof text !== 'string' || Buffer.byteLength(text) > 1_000_000) throw new Error('Conteúdo de projeto inválido.');
     const data = JSON.parse(text);
-    if (data.format !== 'caetech-bodyworks' || data.version !== 1) throw new Error('Formato inválido.');
+    if (data.format !== 'caetech-bodyworks' || ![1,2].includes(data.version)) throw new Error('Formato inválido.');
     const result = await dialog.showSaveDialog(win,{ defaultPath: filename(name)+'.caebody', filters: [{name:'Projeto Bodyworks', extensions:['caebody']}] });
     if (result.canceled || !result.filePath) return false;
     await atomicWrite(result.filePath,text); return true;

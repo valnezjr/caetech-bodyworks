@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Badge, Button, Field, Input, ThemeProvider } from 'mothership-ds';
-import { buildMesh, validateMesh } from '../core/geometry.ts';
+import { buildMesh, validateMesh, wheelArchIssues } from '../core/geometry.ts';
 import { createProject, insertSection, parseProject, readProject, serializeProject } from '../core/project.ts';
 import type { Project, Section } from '../core/project.ts';
 import * as History from '../core/history.ts';
@@ -27,7 +27,7 @@ function Slider({label,value,min,max,step=1,unit='mm',change,begin,end}:SliderPr
   useEffect(()=>setDraft(String(Math.round(value/step)*step)),[value,step]);
   function commit() {
     const n=Number(draft);
-    if (draft.trim() && Number.isFinite(n) && n>=min && n<=max) change(Math.round(n/step)*step);
+    if (draft.trim() && Number.isFinite(n) && n>=min && n<=max) change(Math.max(min,Math.min(max,Math.round(n/step)*step)));
     else setDraft(String(value));
     end();
   }
@@ -58,7 +58,8 @@ export function App() {
   const section=project.sections.find(s=>s.id===selected)??project.sections[0];
   const index=project.sections.indexOf(section);
   const mesh=useMemo(()=>buildMesh(project),[project]);
-  const issues=useMemo(()=>validateMesh(mesh),[mesh]);
+  const archIssues=useMemo(()=>wheelArchIssues(project),[project]);
+  const issues=useMemo(()=>[...archIssues,...validateMesh(mesh)],[mesh,archIssues]);
   const begin=useCallback(()=>setState(History.begin),[]),end=useCallback(()=>setState(History.commit),[]);
   const patch=useCallback((change:Partial<Project>)=>setState(h=>History.change(h,parseProject({...h.present,...change}))),[]);
   function patchSection(changes:Partial<Section>) {
@@ -135,7 +136,7 @@ export function App() {
       <div className="brand"><span className="brand-word">CAETECH <span>/ BODYWORKS</span></span><span className="brand-caption">ESTÚDIO DE CARROCERIAS PARAMÉTRICAS</span></div>
       <div className="header-actions"><Button size="sm" onClick={fresh} disabled={busy}>Novo</Button><Button size="sm" onClick={open} disabled={busy}>Abrir</Button><Button size="sm" onClick={save} disabled={busy}>Salvar projeto</Button><Button size="sm" variant="solid" onClick={exportMesh} disabled={busy||issues.length>0}>Exportar GLB ↗</Button></div>
     </header>
-    <div className="project-bar"><span>{project.name}<span className="dirty">{dirty?' • alterações sem salvar':''}</span></span><div><Badge>Geometry Lab · 0.1</Badge><span className="local-label">{window.bodyworks?'Desktop':'Prévia no navegador'} · local</span></div></div>
+    <div className="project-bar"><span>{project.name}<span className="dirty">{dirty?' • alterações sem salvar':''}</span></span><div><Badge>Geometry Lab · 0.2</Badge><span className="local-label">{window.bodyworks?'Desktop':'Prévia no navegador'} · local</span></div></div>
     <main className="workspace">
       <aside className="structure" aria-label="Estrutura do projeto">
         <div className="panel-title"><h2>Estrutura</h2><span>{project.sections.length} seções</span></div>
@@ -145,6 +146,12 @@ export function App() {
           {slider('Comprimento',project.length,2500,6500,v=>patch({length:v,wheelbase:Math.min(project.wheelbase,v-600)}),10)}
           {slider('Entre-eixos',project.wheelbase,1400,project.length-600,v=>patch({wheelbase:v}),10)}
         </div>
+        <details className="arch-settings"><summary>Arcos de roda <span>{project.wheelArches.enabled?'Ativos':'Desativados'}</span></summary><div>
+          <label className="arch-toggle"><input type="checkbox" checked={project.wheelArches.enabled} onChange={e=>patch({wheelArches:{...project.wheelArches,enabled:e.target.checked}})} />Recortar arcos de roda</label>
+          {slider('Raio dos arcos',project.wheelArches.radius,340,500,v=>patch({wheelArches:{...project.wheelArches,radius:v}}))}
+          {slider('Profundidade da caixa',project.wheelArches.depth,100,400,v=>patch({wheelArches:{...project.wheelArches,depth:v}}))}
+          <p>Contorno circular nos dois eixos, com pernas verticais até a base. Controles compartilhados entre frente e traseira.</p>
+        </div></details>
         <div className="section-heading heading-row"><h3>SEÇÕES TRANSVERSAIS</h3><span>frente → traseira</span></div>
         <div className="section-list" role="group" aria-label="Seções transversais">{project.sections.map((s,i)=><button key={s.id} type="button" className="section-row" aria-pressed={s.id===section.id} onClick={()=>{end();setSelected(s.id);}}>
           <span className="section-number">{String(i+1).padStart(2,'0')}</span><span>{s.name}</span><span className="section-position">{Math.round(s.t*100)}%</span>
@@ -154,12 +161,13 @@ export function App() {
         }}>+ Inserir após</Button><Button size="sm" disabled={index===0||index===project.sections.length-1||project.sections.length<=4} onClick={()=>{
           setState(h=>History.change(History.commit(h),parseProject({...h.present,sections:h.present.sections.filter(s=>s.id!==section.id)})));setSelected(project.sections[index-1].id);
         }}>Excluir</Button></div>
-        <div className="lab-note"><span className="eyebrow">PRIMEIRO EXPERIMENTO</span><p>Uma superfície contínua a partir de seções simétricas.</p><p>Arcos de roda, vidros e preparação para o Automation entram nas próximas etapas.</p></div>
+        <div className="lab-note"><span className="eyebrow">LABORATÓRIO GEOMÉTRICO</span><p>Uma superfície contínua a partir de seções simétricas, com caixas de roda paramétricas.</p><p>Vidros e preparação para o Automation entram nas próximas etapas.</p></div>
       </aside>
       <section className="stage" aria-label="Área de modelagem">
         <div className="stage-toolbar"><div className="button-group" aria-label="Câmera">{([['perspective','3D'],['side','Lateral'],['top','Superior'],['front','Frente']] as const).map(([key,label])=><button key={key} aria-pressed={view===key} onClick={()=>setView(key)}>{label}</button>)}</div><div className="history-actions"><Button size="sm" aria-label="Desfazer" title="Desfazer (Ctrl+Z)" disabled={!state.past.length&&!state.baseline} onClick={()=>setState(History.undo)}>↶</Button><Button size="sm" aria-label="Refazer" title="Refazer (Ctrl+Shift+Z)" disabled={!state.future.length} onClick={()=>setState(History.redo)}>↷</Button></div></div>
-        <div className="viewport-frame"><Viewport project={project} selected={section.id} mode={mode} view={view} sections={showSections} wheels={showWheels} onSelect={id=>{end();setSelected(id);}} />
+        <div className="viewport-frame"><Viewport project={project} mesh={mesh} selected={section.id} mode={mode} view={view} sections={showSections} wheels={showWheels} onSelect={id=>{end();setSelected(id);}} />
           <div className="stage-label"><span className="eyebrow">{view==='perspective'?'PERSPECTIVA':view==='side'?'VISTA LATERAL':view==='top'?'VISTA SUPERIOR':'VISTA FRONTAL'}</span><span>{section.name} · simetria ativa</span></div>
+          {archIssues.length>0&&<div className="stage-warning" role="alert">Arcos suspensos: {archIssues.join(' ')} A edição continua disponível; a exportação fica bloqueada até corrigir.</div>}
           <div className="stage-hint">{view==='perspective'?'Arraste para orbitar · botão direito para mover · rolagem para zoom':'Arraste para mover · rolagem para zoom'}<br/>Clique em uma seção para selecioná-la</div>
         </div>
         <div className="stage-bottom"><div className="button-group" aria-label="Visualização">{([['clay','Clay'],['reflection','Reflexos'],['wireframe','Wireframe']] as const).map(([key,label])=><button key={key} aria-pressed={mode===key} onClick={()=>setMode(key)}>{label}</button>)}</div><label><input type="checkbox" checked={showSections} onChange={e=>setShowSections(e.target.checked)} />Seções</label><label><input type="checkbox" checked={showWheels} onChange={e=>setShowWheels(e.target.checked)} />Rodas de referência</label></div>
