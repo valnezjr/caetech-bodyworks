@@ -1,0 +1,63 @@
+const { app, BrowserWindow, dialog, ipcMain, Menu } = require('electron');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const { atomicWrite, readLimited } = require('./files.cjs');
+
+const entry = path.join(__dirname, '../dist/index.html');
+const dev = process.env.BODYWORKS_DEV === '1';
+const devURL = 'http://127.0.0.1:5173';
+let win;
+const filename = value => typeof value === 'string' ? value.replace(/[^\p{L}\p{N} _-]/gu, '').slice(0,80) || 'Carroceria' : 'Carroceria';
+function authorized(event) {
+  const url = event.senderFrame?.url;
+  if (event.sender !== win?.webContents || event.senderFrame !== win.webContents.mainFrame ||
+    (dev ? url !== `${devURL}/` : url !== pathToFileURL(entry).href)) throw new Error('Origem de IPC não autorizada.');
+}
+function handle(channel, fn) {
+  ipcMain.handle(channel, async (event, ...args) => { authorized(event); return fn(...args); });
+}
+
+app.whenReady().then(() => {
+  Menu.setApplicationMenu(null);
+  win = new BrowserWindow({
+    width: 1480, height: 940, minWidth: 1024, minHeight: 720,
+    title: 'Caetech Bodyworks', backgroundColor: '#18181b',
+    webPreferences: { preload: path.join(__dirname,'preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true },
+  });
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.on('will-navigate', event => event.preventDefault());
+  win.webContents.session.setPermissionRequestHandler((_wc,_permission,callback) => callback(false));
+  win.webContents.on('will-prevent-unload', event => {
+    const choice = dialog.showMessageBoxSync(win, {
+      type: 'question', title: 'Fechar projeto?', message: 'Há alterações sem salvar em arquivo.',
+      detail: 'Uma cópia de recuperação local será mantida.', buttons: ['Continuar editando','Fechar'], defaultId: 0, cancelId: 0,
+    });
+    if (choice === 1) event.preventDefault();
+  });
+  handle('project:discard', async () => (await dialog.showMessageBox(win, {
+    type: 'question', message: 'Descartar as alterações sem salvar?',
+    buttons: ['Continuar editando','Descartar'], defaultId: 0, cancelId: 0,
+  })).response === 1);
+  handle('project:open', async () => {
+    const result = await dialog.showOpenDialog(win,{ properties: ['openFile'], filters: [{name:'Projeto Bodyworks', extensions:['caebody']}] });
+    if (result.canceled) return null;
+    return { name: path.basename(result.filePaths[0]), text: await readLimited(result.filePaths[0]) };
+  });
+  handle('project:save', async (name, text) => {
+    if (typeof text !== 'string' || Buffer.byteLength(text) > 1_000_000) throw new Error('Conteúdo de projeto inválido.');
+    const data = JSON.parse(text);
+    if (data.format !== 'caetech-bodyworks' || data.version !== 1) throw new Error('Formato inválido.');
+    const result = await dialog.showSaveDialog(win,{ defaultPath: filename(name)+'.caebody', filters: [{name:'Projeto Bodyworks', extensions:['caebody']}] });
+    if (result.canceled || !result.filePath) return false;
+    await atomicWrite(result.filePath,text); return true;
+  });
+  handle('mesh:save', async (name, data) => {
+    if (!(data instanceof Uint8Array) || data.byteLength < 12 || data.byteLength > 20_000_000 || Buffer.from(data).toString('ascii',0,4) !== 'glTF')
+      throw new Error('Malha GLB inválida.');
+    const result = await dialog.showSaveDialog(win,{ defaultPath: filename(name)+'.glb', filters: [{name:'Malha glTF binária', extensions:['glb']}] });
+    if (result.canceled || !result.filePath) return false;
+    await atomicWrite(result.filePath,data); return true;
+  });
+  if (dev) win.loadURL(devURL); else win.loadFile(entry);
+});
+app.on('window-all-closed', () => app.quit());
