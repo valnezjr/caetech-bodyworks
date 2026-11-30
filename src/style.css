@@ -109,5 +109,15 @@ input[type=checkbox] { accent-color: var(--bw-accent); }
 .status-bar > span:last-child { white-space: nowrap; }
 .status-bar [role=alert] { color: var(--color-danger); }
 .viewport-error { position: absolute; inset: 30% var(--space-5) auto; color: var(--bw-text); z-index: 3; line-height: 1.6; padding: var(--space-4); background: var(--bw-panel); border: 1px solid var(--bw-line); border-radius: var(--bw-radius); }
+.bridge-content { font-size: var(--text-sm); line-height: var(--line-height-prose); }
+.blender-install { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-3); }
+.blender-install > div { flex: 1; min-width: 0; }
+.blender-install small { display: block; color: var(--bw-muted); overflow-wrap: anywhere; }
+.blender-install .ms-button { flex-shrink: 0; width: auto; white-space: nowrap; }
+.bridge-limit { color: var(--bw-muted); }
+.bridge-message { overflow-wrap: anywhere; }
+.bridge-log { padding: var(--space-3); background: var(--bw-viewport); color: var(--bw-text); border: 1px solid var(--bw-line); border-radius: var(--bw-radius); max-height: 240px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; }
+.bridge-content [role=alert] { color: var(--color-danger); }
+.bridge-running .ms-modal__close { display: none; }
 @media(max-width:1150px) { :root { --bw-left: 224px; --bw-right: 258px; } .app-header { padding-inline: var(--space-4); } .brand-word { font-size: var(--text-md); } .brand-caption { font-size: 8px; } }
 @media(max-width:900px) { .app.ms-page { height: auto; min-height: 100dvh; } .app-header { height: auto; flex-wrap: wrap; } .workspace { grid-template-columns: 210px minmax(280px,1fr); flex: auto; } .stage { min-height: 600px; } .inspector { grid-column: 1/-1; display: grid; grid-template-columns: 1fr 1fr; } .inspector .panel-title { grid-column: 1/-1; } .geometry-report { grid-column: 1/-1; } .status-bar { flex-wrap: wrap; } }

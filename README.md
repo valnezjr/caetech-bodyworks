@@ -1,4 +1,4 @@
-# Caetech Bodyworks · Geometry Lab 0.2
+# Caetech Bodyworks · Geometry Lab 0.3
 
 Primeiro protótipo desktop de autoria de carrocerias paramétricas. Funciona localmente,
 sem conta e sem serviços remotos. Referência de produto: `~/Downloads/Caetech_Bodyworks_v0.8.pdf`.
@@ -28,6 +28,7 @@ Para uma prévia no navegador: `npm run dev:web` (abrir o endereço exibido no t
 5. Insira uma seção entre duas existentes ou exclua uma seção interna.
 6. Abra **Arcos de roda** na coluna esquerda para ativar os recortes e editar raio e profundidade. Desative as rodas de referência para inspecionar as aberturas.
 7. Salve em `.caebody`, feche e reabra para continuar a edição. Exporte GLB para inspecionar a malha em outro editor.
+8. No desktop, abra **Pacote 3D**, confirme a instalação do Blender e clique em **Gerar FBX e pacote**. Escolha uma pasta de destino; a aplicação cria uma subpasta nova.
 
 Novos estudos iniciam com os quatro arcos ativos, vinculados ao entre-eixos. Arquivos V1
 da primeira preview migram para V2 com arcos desativados, preservando a forma anterior.
@@ -52,8 +53,8 @@ No navegador, Salvar gera um download; no desktop, abre o diálogo nativo de des
 - Quatro caixas de roda com contorno circular, pernas verticais, retorno interno e profundidade ajustável; regeneração ao alterar proporções e entre-eixos.
 - Viewport e operações de arquivo funcionando no Electron no ambiente Linux atual.
 
-Ainda não há vidros, morphs, extração de painéis, FBX, bridge Blender,
-integração com SDK ou cooking. As rodas são apenas referências e não são exportadas.
+Ainda não há vidros, morphs, extração de painéis, integração com SDK ou cooking.
+As rodas são apenas referências e não são exportadas.
 Os arcos compartilham raio e profundidade entre eixos; os pneus de referência têm raio fixo de 330 mm.
 As paredes internas usam material `Wheelwell` escuro para distinguir a profundidade na prévia e no GLB.
 Ainda não há acabamento de borda com raio, flare ou avaliação de interferência dos pneus.
@@ -64,6 +65,31 @@ O validador não detecta auto-interseções nem certifica compatibilidade com o 
 As contagens e índices da malha derivada podem mudar ao regenerar arcos; correspondência
 de vértices para morphs ainda não é um contrato implementado.
 Windows e outras distribuições Linux ainda precisam de teste; não há instalador distribuível.
+
+## Ponte Blender e FBX
+
+A ponte detecta Blender no PATH e em instalações conhecidas, ou permite selecionar o
+executável. A escolha fica nas preferências da máquina, separada do `.caebody`.
+Esta máquina usa a cópia portátil oficial 4.5.17 LTS em
+`~/.local/opt/blender-4.5.17-linux-x64/blender`, com SHA-256 conferido antes da extração.
+O Blender não é redistribuído com o projeto.
+
+O pacote contém `Body.glb`, `Body.fbx`, `project.caebody`, `manifest.json`, `report.json`
+e `conversion.log`. A conversão roda em background, sem shell, com limite de dois
+minutos e cancelamento. Arquivos intermediários ficam em uma pasta temporária;
+falhas removem essa pasta, e somente a conversão verificada é promovida a pacote final.
+
+O FBX é reimportado em uma cena limpa. O relatório compara triângulos, posições,
+UVs por canto, atribuições de materiais e origem. A tolerância de posição é 0,01 mm;
+a tolerância UV é 0,00001. O teste não certifica topologia, UV pelt ou funcionamento no jogo.
+Os eixos do FBX são X lateral, Y longitudinal e Z vertical, com frente em -Y.
+As coordenadas e os metadados de unidade são exportados em metros; a escala deve
+ser novamente conferida na importação pelo SDK.
+
+Exemplo verificado nesta máquina: `output/3d/Estudo 01-Bodyworks-261306fb/`.
+O relatório mediu 9.308 triângulos preservados, erro máximo de posição de aproximadamente
+0,000215 mm e erro UV zero após ida e volta. Esta saída é uma malha estática intermediária,
+sem rigging nem preparação específica do Automation.
 
 ## Verificação
 
@@ -77,7 +103,8 @@ npm run test:desktop
 ```
 
 Os testes de interface usam Chromium headless; os de desktop abrem uma janela temporária
-do Electron com perfil isolado e arquivos em pasta temporária. Capturas e exemplos gerados
+do Electron com perfil isolado e arquivos em pasta temporária. Quando encontram Blender,
+também executam a conversão e reimportação reais. Capturas e exemplos gerados
 ficam em `test-results/` (ignorados no Git). A validação visual de uso pelo Valnez permanece necessária.
 
 ## Organização

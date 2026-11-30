@@ -36,7 +36,7 @@ export async function exportGLB(project: Project): Promise<ArrayBuffer> {
   ];
   const body=new THREE.Mesh(geometry,materials);
   body.name='Body';
-  body.userData={ generator:'Caetech Bodyworks 0.2', sdkValidated:false, units:'meters', sourceUnits:'mm', axes:project.axes };
+  body.userData={ generator:'Caetech Bodyworks 0.3', sdkValidated:false, units:'meters', sourceUnits:'mm', axes:project.axes };
   try {
     const result=await new GLTFExporter().parseAsync(body,{binary:true});
     if (!(result instanceof ArrayBuffer)) throw new Error('Falha ao gerar GLB.');

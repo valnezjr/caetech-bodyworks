@@ -1,6 +1,9 @@
 import { readProject, serializeProject } from './core/project.ts';
 import type { Project } from './core/project.ts';
 
+export interface BlenderStatus { available:boolean; path:string|null; version:string }
+export interface BundleResult { ok:boolean; canceled:boolean; directory?:string; error?:string; logs:string }
+
 declare global {
   interface Window {
     bodyworks?: {
@@ -8,6 +11,11 @@ declare global {
       saveProject(name: string, text: string): Promise<boolean>;
       exportMesh(name: string, bytes: Uint8Array): Promise<boolean>;
       confirmDiscard(): Promise<boolean>;
+      blenderStatus(): Promise<BlenderStatus>;
+      chooseBlender(): Promise<BlenderStatus>;
+      exportBundle(data:Uint8Array,text:string): Promise<BundleResult>;
+      cancelExport(): Promise<boolean>;
+      onExportLog(callback:(text:string)=>void): ()=>void;
     };
   }
 }

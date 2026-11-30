@@ -1,5 +1,28 @@
 # Decisões
 
+## 2026-11-30 · Ponte Blender no Geometry Lab 0.3
+
+Fonte: Valnez confirmou que a preview 0.2 funcionou e autorizou continuar nesta conversa.
+
+- Exportação desktop por pacote: GLB, FBX, `.caebody`, manifesto, relatório e log. Geração em subpasta nova, sem sobrescrever mods.
+- Seleção e detecção do Blender são preferências da máquina. A interface não recebe acesso a shell nem a caminhos arbitrários de escrita.
+- Processo com argumentos explícitos, cancelamento, timeout e limpeza de saídas parciais. O encerramento do app aguarda a limpeza de uma conversão em andamento.
+- FBX estático intermediário com frente -Y e Z vertical. Reimportação no Blender verifica triângulos, posições, UVs, materiais e origem; não implementa o contrato SDK.
+- Blender oficial portátil 4.5.17 LTS baixado de `download.blender.org`, hash SHA-256 `b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d`, extraído em `~/.local/opt/` e testado. Não foi alterado o gerenciador de pacotes do sistema.
+- Automation instalado na biblioteca Steam local, app 293760, build 25030173. Nenhuma instalação do Workshop Tool/SDK foi encontrada nas bibliotecas e pastas examinadas. O usuário foi consultado sobre outra instalação; não foi instalado SDK.
+
+Prova real: GLB → Blender → FBX → Blender preservou 9.308 triângulos, atribuições de
+materiais, canal UV existente e origem. Erro máximo de posição: 2,1490760104825313e-7 m;
+erro UV: zero. Exemplo em `output/3d/Estudo 01-Bodyworks-261306fb/`.
+Testes de processo verificaram logs, erro de saída, timeout, cancelamento e remoção
+de arquivos após falha. Interface e fluxo nativo foram testados; capturas revisadas.
+
+Referência de integração consultada: [Car Body Mods](https://wiki.automationgame.com/index.php?title=Car_Body_Mods)
+descreve Skeletal Mesh, materiais próprios, frente -Y, Z vertical, pesos de skin e unwrap
+pelt nos primeiros dois canais UV. A saída atual ainda não implementa esses requisitos.
+[Modding](https://wiki.automationgame.com/index.php?title=Modding) descreve o Workshop Tool,
+UE4 4.27 e cooking. Confirmar tudo na versão-alvo do SDK antes de promover o exportador.
+
 ## 2026-11-30 · Arcos de roda no Geometry Lab 0.2
 
 Fonte: continuidade autorizada pelo Valnez nesta conversa e fase zero do PDF V0.8.

@@ -14,6 +14,12 @@ try {
   await page.getByRole('heading',{name:'Seção 04'}).waitFor();
   await page.locator('canvas').waitFor();
   assert.equal(await page.getByRole('alert').count(),0);
+  await page.getByRole('button',{name:'Pacote 3D',exact:true}).click();
+  const bundleDialog=page.getByRole('dialog',{name:'Exportar pacote 3D'});
+  await bundleDialog.getByText('Esta exportação está disponível no aplicativo desktop.',{exact:false}).waitFor();
+  assert.equal(await bundleDialog.getByRole('button',{name:'Gerar FBX e pacote'}).isDisabled(),true);
+  await bundleDialog.getByRole('button',{name:'Fechar',exact:true}).click();
+  await bundleDialog.waitFor({state:'hidden'});
   assert.equal(await page.locator('.section-row').count(),7);
   await page.locator('.arch-settings summary').click();
   assert.equal(await page.getByRole('checkbox',{name:'Recortar arcos de roda'}).isChecked(),true);

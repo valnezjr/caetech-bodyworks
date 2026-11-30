@@ -9,6 +9,7 @@ import { exportGLB } from './scene.ts';
 import type { MaterialMode, View } from './scene.ts';
 import { Viewport } from './Viewport.tsx';
 import { SectionEditor } from './SectionEditor.tsx';
+import { BridgePanel } from './BridgePanel.tsx';
 
 const format=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0});
 function loadInitial() {
@@ -49,6 +50,7 @@ export function App() {
   const project=state.present;
   const [selected,setSelected]=useState(project.sections[3].id);
   const [view,setView]=useState<View>('perspective');
+  const [bridgeOpen,setBridgeOpen]=useState(false);
   const [mode,setMode]=useState<MaterialMode>('clay');
   const [showSections,setShowSections]=useState(true),[showWheels,setShowWheels]=useState(true);
   const [message,setMessage]=useState(boot.message),[error,setError]=useState(''),[busy,setBusy]=useState(false);
@@ -134,9 +136,9 @@ export function App() {
   return <ThemeProvider defaultTheme="flat" defaultMode="dark" persist={false}><div className="app ms-page">
     <header className="app-header">
       <div className="brand"><span className="brand-word">CAETECH <span>/ BODYWORKS</span></span><span className="brand-caption">ESTÚDIO DE CARROCERIAS PARAMÉTRICAS</span></div>
-      <div className="header-actions"><Button size="sm" onClick={fresh} disabled={busy}>Novo</Button><Button size="sm" onClick={open} disabled={busy}>Abrir</Button><Button size="sm" onClick={save} disabled={busy}>Salvar projeto</Button><Button size="sm" variant="solid" onClick={exportMesh} disabled={busy||issues.length>0}>Exportar GLB ↗</Button></div>
+      <div className="header-actions"><Button size="sm" onClick={fresh} disabled={busy}>Novo</Button><Button size="sm" onClick={open} disabled={busy}>Abrir</Button><Button size="sm" onClick={save} disabled={busy}>Salvar projeto</Button><Button size="sm" onClick={()=>setBridgeOpen(true)} disabled={busy}>Pacote 3D</Button><Button size="sm" variant="solid" onClick={exportMesh} disabled={busy||issues.length>0}>Exportar GLB ↗</Button></div>
     </header>
-    <div className="project-bar"><span>{project.name}<span className="dirty">{dirty?' • alterações sem salvar':''}</span></span><div><Badge>Geometry Lab · 0.2</Badge><span className="local-label">{window.bodyworks?'Desktop':'Prévia no navegador'} · local</span></div></div>
+    <div className="project-bar"><span>{project.name}<span className="dirty">{dirty?' • alterações sem salvar':''}</span></span><div><Badge>Geometry Lab · 0.3</Badge><span className="local-label">{window.bodyworks?'Desktop':'Prévia no navegador'} · local</span></div></div>
     <main className="workspace">
       <aside className="structure" aria-label="Estrutura do projeto">
         <div className="panel-title"><h2>Estrutura</h2><span>{project.sections.length} seções</span></div>
@@ -186,5 +188,5 @@ export function App() {
       </aside>
     </main>
     <footer className="status-bar"><span role={error?'alert':'status'}>{error||message}</span><span>{busy?'Processando…':'mm · X longitudinal · Y vertical'}</span></footer>
-  </div></ThemeProvider>;
+  </div><BridgePanel open={bridgeOpen} onClose={()=>setBridgeOpen(false)} project={project} issues={issues} onBusy={setBusy} onMessage={setMessage} /></ThemeProvider>;
 }
