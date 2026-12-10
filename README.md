@@ -1,97 +1,90 @@
-# Caetech Bodyworks · Geometry Lab 0.3
+<div align="center">
 
-Primeiro protótipo desktop de autoria de carrocerias paramétricas. Funciona localmente,
-sem conta e sem serviços remotos. Referência de produto: `~/Downloads/Caetech_Bodyworks_v0.8.pdf`.
+# CAETECH / BODYWORKS
+
+**Um laboratório aberto de carrocerias paramétricas.**
+
+Modele proporções, explore silhuetas e continue a construção do editor.
+
+![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-83d5ff)
+![Estado experimental](https://img.shields.io/badge/estado-experimental-e7b86d)
+![Electron e React](https://img.shields.io/badge/desktop-Electron%20%2B%20React-9aa9b7)
+
+[Começar](#executar) · [Contribuir](CONTRIBUTING.md) · [Processos e skills](docs/DESENVOLVIMENTO.md) · [Roadmap](ROADMAP.md)
+
+</div>
+
+![Editor de carrocerias por regiões, com viewport 3D e controles de proporção](docs/images/editor.png)
+
+*Captura do protótipo durante os testes do fluxo guiado; não representa qualidade de superfície certificada.*
+
+Protótipo desktop local para criar carrocerias paramétricas, feito com React,
+TypeScript, Three.js e Electron. Sem conta ou serviços remotos em execução.
+O número 0.8.0 em package.json identifica o protótipo; não é uma versão publicada.
+
+## Estado da entrega
+
+Preparado para continuidade por outros colaboradores em 10/12/2026.
+O desenvolvimento foi interrompido pelo autor por custo e resultado insuficiente
+para seu objetivo. Há experimentos aproveitáveis, mas a usabilidade e a qualidade
+geométrica ainda precisam de avaliação. Consulte [a passagem do projeto](docs/CONTINUIDADE.md)
+antes de escolher o próximo trabalho.
+
+O fluxo principal abre uma carroceria editável por regiões, com quatro silhuetas,
+controles de proporção, seleção de partes, histórico, arquivos e GLB.
+O editor por seções e a montagem modular anterior continuam como laboratórios.
+Vidros do fluxo principal são regiões visuais; rodas são referências e não entram
+no GLB. Não há compatibilidade comprovada com Automation/SDK, superfícies de produção,
+certificação G2 ou detecção geral de auto-interseções. Não existe instalador pronto.
 
 ## Executar
 
-Ambiente verificado: CachyOS, Node 26.13.1, npm 12.2.2, Electron 45.5.0.
+```bash
+git clone https://github.com/valnezjr/caetech-bodyworks.git
+cd caetech-bodyworks
+```
+
+Na raiz do repositório:
 
 ```bash
-cd ~/Projetos/caetech-bodyworks
 npm ci
 npx install-electron --no
 npm run build
 npm start
 ```
 
-Na instalação inicial, o Electron baixa seu runtime. Depois, o app funciona offline.
-Para desenvolver com recarga da interface: `npm run dev`.
-Para uma prévia no navegador: `npm run dev:web` (abrir o endereço exibido no terminal).
+Ambiente registrado no desenvolvimento: CachyOS, Node 26.13.1, npm 12.2.2 e
+Electron 45.5.0. Use esse conjunto como referência inicial; Windows, macOS e outras
+distribuições ainda precisam de validação. Não há matriz de suporte certificada.
+A instalação exige internet para dependências e runtime; depois o app funciona offline.
+O snapshot do Mothership DS já está em `vendor/`; não exige clonar outro projeto.
 
-## Experimentar
+- `npm run dev`: Electron com recarga da interface.
+- `npm run dev:web`: prévia no navegador, no endereço mostrado pelo Vite.
+- `npm run preview`: depois do build, sessão desktop temporária sem restaurar a recuperação normal.
+- `npm start`: uso normal, com recuperação local. Recuperação não substitui salvar.
 
-1. Selecione uma seção na lista ou clique em um dos contornos na viewport.
-2. Arraste os dois pontos do perfil transversal à direita ou altere os controles numéricos.
-3. Mude comprimento, entre-eixos e posição das seções. As extremidades permanecem fixas.
-4. Teste as vistas 3D, lateral, superior e frontal e os modos Clay, Reflexos e Wireframe.
-5. Insira uma seção entre duas existentes ou exclua uma seção interna.
-6. Abra **Arcos de roda** na coluna esquerda para ativar os recortes e editar raio e profundidade. Desative as rodas de referência para inspecionar as aberturas.
-7. Salve em `.caebody`, feche e reabra para continuar a edição. Exporte GLB para inspecionar a malha em outro editor.
-8. No desktop, abra **Pacote 3D**, confirme a instalação do Blender e clique em **Gerar FBX e pacote**. Escolha uma pasta de destino; a aplicação cria uma subpasta nova.
+## Primeiro uso
 
-Novos estudos iniciam com os quatro arcos ativos, vinculados ao entre-eixos. Arquivos V1
-da primeira preview migram para V2 com arcos desativados, preservando a forma anterior.
-Uma combinação de proporções incompatível suspende os recortes e exibe o motivo; a malha
-base continua visível e editável, e a exportação é bloqueada até corrigir ou desativar os arcos.
+1. Use **Novo**, selecione uma região na malha ou na lista e ajuste seus campos.
+2. Troque a silhueta, experimente proporções e use desfazer/refazer.
+3. Salve um `.caebody` e reabra para conferir a autoria. GLB é saída geométrica,
+   não substitui o projeto editável.
+4. Acesse **Edição avançada → Abrir editor por seções** para os laboratórios antigos.
+   O exemplo `examples/hatchback-moderno.caebody` pertence a esse editor.
 
-Arraste para orbitar em 3D; botão direito para mover; rolagem para zoom.
-Nas vistas ortográficas, o arraste move a câmera.
-Atalhos: Ctrl+S salva, Ctrl+O abre, Ctrl+Z desfaz, Ctrl+Shift+Z ou Ctrl+Y refazem.
-Em campos de texto, os atalhos de desfazer/refazer preservam a edição nativa do campo.
+Arraste para orbitar, botão direito para mover, rolagem para zoom. Nas vistas
+ortográficas, arrastar move a câmera. Ctrl+S salva, Ctrl+O abre, Ctrl+Z desfaz,
+Ctrl+Shift+Z ou Ctrl+Y refazem. Gestos de edição podem ser cancelados com Esc.
+No navegador, salvar faz download; diálogos nativos e pacote Blender exigem desktop.
 
-Arrastes são agrupados em uma operação do histórico. Existe recuperação automática local
-da última sessão e uma cópia anterior. Essa recuperação não substitui salvar em arquivo.
-No navegador, Salvar gera um download; no desktop, abre o diálogo nativo de destino.
+**Pacote 3D** detecta Blender no PATH ou permite escolher o executável. Blender é
+opcional para edição/GLB e necessário para FBX. A ponte foi exercitada localmente
+com Blender 4.5.17 LTS, sem comprovar suporte geral a outras versões.
+O pacote contém Body.glb, Body.fbx, project.caebody, manifest.json, report.json e
+conversion.log. Não é um mod pronto para o Automation.
 
-## O que esta versão comprova
-
-- Superfície contínua gerada por seções com IDs persistentes e simetria.
-- Edição de proporções, teto, ombro, largura e posição longitudinal.
-- Salvar e reabrir parâmetros, histórico reversível e recuperação local.
-- Malha fechada com índices válidos, UVs de laboratório e exportação GLB em metros.
-- Quatro caixas de roda com contorno circular, pernas verticais, retorno interno e profundidade ajustável; regeneração ao alterar proporções e entre-eixos.
-- Viewport e operações de arquivo funcionando no Electron no ambiente Linux atual.
-
-Ainda não há vidros, morphs, extração de painéis, integração com SDK ou cooking.
-As rodas são apenas referências e não são exportadas.
-Os arcos compartilham raio e profundidade entre eixos; os pneus de referência têm raio fixo de 330 mm.
-As paredes internas usam material `Wheelwell` escuro para distinguir a profundidade na prévia e no GLB.
-Ainda não há acabamento de borda com raio, flare ou avaliação de interferência dos pneus.
-O retorno inferior permanece dentro do envelope original da carroceria.
-O perfil transversal usa segmentos lineares e a interpolação longitudinal usa Hermite monotônica.
-UVs atuais servem para inspeção; a costura e a parametrização exigidas pelo jogo não estão implementadas.
-O validador não detecta auto-interseções nem certifica compatibilidade com o Automation.
-As contagens e índices da malha derivada podem mudar ao regenerar arcos; correspondência
-de vértices para morphs ainda não é um contrato implementado.
-Windows e outras distribuições Linux ainda precisam de teste; não há instalador distribuível.
-
-## Ponte Blender e FBX
-
-A ponte detecta Blender no PATH e em instalações conhecidas, ou permite selecionar o
-executável. A escolha fica nas preferências da máquina, separada do `.caebody`.
-Esta máquina usa a cópia portátil oficial 4.5.17 LTS em
-`~/.local/opt/blender-4.5.17-linux-x64/blender`, com SHA-256 conferido antes da extração.
-O Blender não é redistribuído com o projeto.
-
-O pacote contém `Body.glb`, `Body.fbx`, `project.caebody`, `manifest.json`, `report.json`
-e `conversion.log`. A conversão roda em background, sem shell, com limite de dois
-minutos e cancelamento. Arquivos intermediários ficam em uma pasta temporária;
-falhas removem essa pasta, e somente a conversão verificada é promovida a pacote final.
-
-O FBX é reimportado em uma cena limpa. O relatório compara triângulos, posições,
-UVs por canto, atribuições de materiais e origem. A tolerância de posição é 0,01 mm;
-a tolerância UV é 0,00001. O teste não certifica topologia, UV pelt ou funcionamento no jogo.
-Os eixos do FBX são X lateral, Y longitudinal e Z vertical, com frente em -Y.
-As coordenadas e os metadados de unidade são exportados em metros; a escala deve
-ser novamente conferida na importação pelo SDK.
-
-Exemplo verificado nesta máquina: `output/3d/Estudo 01-Bodyworks-261306fb/`.
-O relatório mediu 9.308 triângulos preservados, erro máximo de posição de aproximadamente
-0,000215 mm e erro UV zero após ida e volta. Esta saída é uma malha estática intermediária,
-sem rigging nem preparação específica do Automation.
-
-## Verificação
+## Verificar
 
 ```bash
 npm run check
@@ -99,26 +92,40 @@ npm test
 npm run build
 npx playwright install chromium
 npm run test:ui
-npm run test:desktop
 ```
 
-Os testes de interface usam Chromium headless; os de desktop abrem uma janela temporária
-do Electron com perfil isolado e arquivos em pasta temporária. Quando encontram Blender,
-também executam a conversão e reimportação reais. Capturas e exemplos gerados
-ficam em `test-results/` (ignorados no Git). A validação visual de uso pelo Valnez permanece necessária.
+A suíte geral tinha falhas conhecidas no laboratório avançado na última rodada
+registrada; veja [TESTING.md](TESTING.md) e [PROGRESS.md](PROGRESS.md).
+Testes de UI usam o build e portas locais; execute-os em sequência.
 
-## Organização
+## Documentação e colaboração
 
-`src/core/` contém projeto, geometria e histórico sem dependências gráficas ou nativas.
-`src/ui/` contém React, viewport Three.js e perfil transversal. `electron/` contém o
-adaptador de arquivos, com renderer isolado e IPC restrito aos diálogos e operações previstas.
-O projeto guarda milímetros; a malha GLB usa metros. Eixos internos: X longitudinal,
-Y vertical, Z lateral; a frente corresponde ao extremo X negativo.
+| Assunto | Fonte |
+| --- | --- |
+| Retomada, pendências e preparação para GitHub | [Passagem](docs/CONTINUIDADE.md) |
+| Como contribuir | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Implementar features e investigar bugs | [Processos e exemplos](docs/DESENVOLVIMENTO.md) |
+| Agentes e skills locais | [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md), [.agents/skills](.agents/skills) |
+| Módulos, persistência e exportação | [ARCHITECTURE.md](ARCHITECTURE.md) |
+| Interface e acessibilidade | [UI_GUIDELINES.md](UI_GUIDELINES.md) |
+| Testes e critérios de aceitação | [TESTING.md](TESTING.md) |
+| Prioridades e histórico de evidências | [ROADMAP.md](ROADMAP.md), [PROGRESS.md](PROGRESS.md) |
+| Decisões e termos | [Decisões](docs/decisoes.md), [glossário](docs/glossario.md) |
+| Histórico e texto para divulgação | [CHANGELOG.md](CHANGELOG.md), [CHANGELOG-DISCORD.md](CHANGELOG-DISCORD.md) |
 
-O Mothership DS 2.0.0 é um snapshot local em `vendor/`, com sua licença MIT dentro do pacote.
-Isso permite instalar sem depender do caminho de outro repositório. Não há alterações no DS.
-Referências técnicas: [segurança no Electron](https://www.electronjs.org/docs/latest/tutorial/security),
-[Three.js](https://threejs.org/docs/) e [Vite](https://vite.dev/guide/).
+Segue o padrão mínimo Mothership: uma fonte por assunto, estado real separado de
+planos, evidências de teste separadas de aprovação humana e manutenção proporcional.
+As regras necessárias para continuar estão neste repositório; arquivos pessoais e
+repositórios irmãos citados no histórico são referências opcionais indisponíveis no clone.
 
-Próximo marco: fixar a versão-alvo de Automation/SDK e testar uma carroceria mínima
-com UVs, materiais e aplicação de fixtures antes de ampliar o workspace.
+## Licença e créditos
+
+Criado por **[Valnez Júnior](https://github.com/valnezjr) — Mothership Studios**.
+Disponível sob a [licença MIT](LICENSE): você pode usar, modificar e redistribuir,
+inclusive comercialmente, preservando o aviso de copyright e o texto da licença
+nas cópias ou partes substanciais do software.
+
+Ao compartilhar o projeto ou um derivado, dê crédito à origem. As obrigações de
+licenciamento são as do arquivo LICENSE, sem cláusulas adicionais à MIT.
+Mothership DS, React, Three.js, Electron e demais dependências conservam suas
+próprias licenças; o snapshot do DS inclui seu LICENSE dentro do tgz.

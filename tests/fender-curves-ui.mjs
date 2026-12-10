@@ -1,0 +1,37 @@
+import {chromium} from '@playwright/test';
+import {preview} from 'vite';
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const server=await preview({preview:{host:'127.0.0.1',port:5197,strictPort:true}});let browser;
+try{
+  browser=await chromium.launch({headless:true});const page=await browser.newPage({viewport:{width:1600,height:1080},acceptDownloads:true}),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
+  const button=name=>page.getByRole('button',{name,exact:true}),saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('bodyworks-recovery-v1')));
+  const drag=async(locator,dx,dy,cancel=false)=>{const box=await locator.boundingBox();assert.ok(box);await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await page.mouse.move(box.x+box.width/2+dx,box.y+box.height/2+dy,{steps:5});if(cancel)await page.keyboard.press('Escape');await page.mouse.up();};
+  const download=async()=>{await page.waitForFunction(()=>[...document.querySelectorAll('button')].some(b=>b.textContent.includes('Exportar GLB')&&!b.disabled));const event=page.waitForEvent('download');await button('Exportar GLB ↗').click();return readFile(await(await event).path());};
+  const json=bytes=>JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)).toString());
+  const positions=(bytes,name)=>{const g=json(bytes),node=g.nodes.find(n=>n.name===name),accessor=g.accessors[g.meshes[node.mesh].primitives[0].attributes.POSITION],view=g.bufferViews[accessor.bufferView],offset=20+bytes.readUInt32LE(12)+8+(view.byteOffset??0)+(accessor.byteOffset??0);return bytes.subarray(offset,offset+accessor.count*12);};
+  await page.goto('http://127.0.0.1:5197?editor=sections');await page.locator('canvas').waitFor();
+  await page.getByRole('button',{name:'Arcos de roda',exact:false}).first().click();await page.getByRole('tab',{name:'Volume',exact:true}).click();await button('Criar alargador separado').click();
+  const baseline=await download(),before=await saved();await page.locator('summary').filter({hasText:'Refinar com Bézier'}).click();
+  await button('Ampliar editor').click();let editor=page.getByRole('dialog',{name:'Perfil Bézier global',exact:true});
+  await editor.locator('[data-bezier-point="0-2"]').click();await drag(editor.locator('circle[data-bezier-handle="0-2-outgoing"]'),0,-24);
+  await editor.getByRole('button',{name:'Concluir',exact:true}).click();const changed=await saved(),profile=changed.wheelArches.axles.front.fender.profileBezier;
+  assert.ok(profile);assert.equal(profile.knots[0].value[0],100);assert.equal(profile.knots.at(-1).value[0],0);
+  await button('Desfazer').click();assert.deepEqual(await saved(),before);await button('Refazer').click();assert.deepEqual(await saved(),changed);
+  await button('Ampliar editor').click();editor=page.getByRole('dialog',{name:'Perfil Bézier global',exact:true});await editor.locator('[data-bezier-point="0-2"]').click();await drag(editor.locator('circle[data-bezier-handle="0-2-outgoing"]'),0,18,true);await editor.getByRole('button',{name:'Concluir',exact:true}).click();assert.deepEqual(await saved(),changed,'Esc não cancelou o gesto');
+  const edited=await download();assert.deepEqual(positions(edited,'Body'),positions(baseline,'Body'));assert.notDeepEqual(positions(edited,'fender-front-1'),positions(baseline,'fender-front-1'));
+  await button('Contorno externo').click();await button('Ampliar editor').click();editor=page.getByRole('dialog',{name:'Contorno externo Bézier',exact:true});await drag(editor.locator('[data-bezier-point="0-2"]'),0,22);await editor.getByRole('button',{name:'Concluir',exact:true}).click();assert.ok((await saved()).wheelArches.axles.front.fender.contourBezier);await page.getByRole('slider',{name:'Contorno externo Bézier: densidade',exact:true}).fill('1');assert.equal((await saved()).wheelArches.axles.front.fender.contourBezier.knots.length,9);
+  await button('Seções locais').click();await button('Seção superior').click();await button('Ampliar editor').click();editor=page.getByRole('dialog',{name:'Perfil Bézier da seção',exact:true});await drag(editor.locator('[data-bezier-point="0-2"]'),0,18);await editor.getByRole('button',{name:'Concluir',exact:true}).click();
+  let project=await saved();assert.ok(project.wheelArches.axles.front.fender.sections[3].profileBezier);assert.deepEqual(project.wheelArches.axles.front.fender.profileBezier,profile,'edição local alterou o perfil global');assert.equal(project.wheelArches.axles.front.fender.sections[0].profileBezier,undefined);
+  const localBefore=await saved();await button('Herdar perfil global').click();assert.equal((await saved()).wheelArches.axles.front.fender.sections[3].profileBezier,undefined);await button('Desfazer').click();assert.deepEqual(await saved(),localBefore);
+  const lock=page.getByRole('checkbox',{name:'Preservar borda junto à roda',exact:true});await lock.uncheck();assert.equal((await saved()).wheelArches.axles.front.fender.preserveRim,false);await lock.check();
+  await page.getByRole('slider',{name:'Início do assentamento',exact:true}).fill('48');project=await saved();assert.equal(project.wheelArches.axles.front.fender.joinStart,.48);
+  await button('Copiar para o outro eixo').click();project=await saved();assert.deepEqual(project.wheelArches.axles.rear.fender,project.wheelArches.axles.front.fender);
+  const file=await download();assert.deepEqual(positions(file,'Body'),positions(baseline,'Body'));assert.equal(json(file).nodes.filter(n=>n.name?.startsWith('fender-')).length,4);
+  await mkdir('test-results',{recursive:true});await writeFile('test-results/fender-curves.glb',file);
+  const saving=page.waitForEvent('download');await button('Salvar projeto').click();const source=await readFile(await(await saving).path());await writeFile('test-results/fender-curves.caebody',source);const state=await saved();
+  const choosing=page.waitForEvent('filechooser');await button('Abrir').click();await(await choosing).setFiles('test-results/fender-curves.caebody');await page.getByText('Projeto aberto. Parâmetros restaurados.',{exact:true}).waitFor();assert.deepEqual(await saved(),state);await page.reload();await page.locator('canvas').waitFor();assert.deepEqual(await saved(),state);await download();
+  await page.getByRole('button',{name:'Arcos de roda',exact:false}).first().click();await page.getByRole('tab',{name:'Volume',exact:true}).click();await page.locator('summary').filter({hasText:'Refinar com Bézier'}).click();await button('Contorno externo').click();await button('Ampliar editor').click();await page.screenshot({path:'test-results/fender-contour-editor.png'});await button('Concluir').click();await button('Seções locais').click();await button('Seção superior').click();await button('Ampliar editor').click();await page.screenshot({path:'test-results/fender-local-profile.png'});
+  assert.deepEqual(errors,[]);console.log('Curvas do alargador: alças reais, contorno, seção local, cancelamento, undo/redo, cópia entre eixos, recuperação, Body intacto e GLB com quatro peças passaram.');
+}finally{await browser?.close();await new Promise(r=>server.httpServer.close(r));}

@@ -56,7 +56,7 @@ function validatePayload(data,text) {
   if(bytes.toString('ascii',0,4)!=='glTF'||bytes.readUInt32LE(4)!==2||bytes.readUInt32LE(8)!==bytes.length) throw new Error('Cabeçalho GLB inválido.');
   if(typeof text!=='string'||Buffer.byteLength(text)>1_000_000) throw new Error('Projeto inválido.');
   const p=JSON.parse(text);
-  if(p.format!=='caetech-bodyworks'||![1,2].includes(p.version)||typeof p.name!=='string') throw new Error('Projeto inválido.');
+  if(p.format!=='caetech-bodyworks'||![1,2,3].includes(p.version)||typeof p.name!=='string') throw new Error('Projeto inválido.');
   return p;
 }
 
@@ -78,7 +78,7 @@ async function exportBundle({executable,parent,bytes,projectText,signal,onLog=()
     if(fbx.length<100||fbx.toString('ascii',0,18)!=='Kaydara FBX Binary') throw Object.assign(new Error('Blender não produziu um FBX binário válido.'),{logs});
     const report=JSON.parse(await fs.readFile(path.join(staging,'report.json'),'utf8'));
     if(report.roundtripPassed!==true) throw Object.assign(new Error('A verificação de ida e volta do FBX falhou.'),{logs});
-    const manifest={format:'caetech-bodyworks-export',version:1,generator:'Caetech Bodyworks 0.3',createdAt:new Date().toISOString(),
+    const manifest={format:'caetech-bodyworks-export',version:1,generator:'Caetech Bodyworks 0.7',createdAt:new Date().toISOString(),
       projectName:project.name,projectVersion:project.version,blenderVersion:blender.version,
       files:['Body.glb','Body.fbx','project.caebody','report.json','conversion.log','manifest.json'],
       source:{units:'meters',axes:'X-longitudinal_Y-up_Z-lateral',front:'-X'},

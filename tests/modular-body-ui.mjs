@@ -1,0 +1,87 @@
+import {chromium,expect} from '@playwright/test';
+import {preview} from 'vite';
+import {readFile,mkdir} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const server=await preview({preview:{host:'127.0.0.1',port:5197,strictPort:true}});
+const browser=await chromium.launch({headless:true});
+try{
+ const page=await browser.newPage({viewport:{width:1480,height:940},acceptDownloads:true}),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
+ await page.goto('http://127.0.0.1:5197?editor=sections');
+ await page.getByRole('tab',{name:'Volumes',exact:true}).click();
+ await page.locator('summary').filter({hasText:'Laboratório anterior por bordas'}).click();
+ await page.getByRole('button',{name:'Iniciar estudo modular experimental'}).click();
+ await page.getByRole('heading',{name:'Composição modular'}).waitFor();
+ await expect(page.getByLabel('Módulo',{exact:true})).toHaveValue('nose');
+ const length=page.getByRole('spinbutton',{name:'Comprimento do módulo: valor',exact:true});
+ await length.fill('2100');await length.press('Enter');
+ await expect(length).toHaveValue('2100');
+ await page.getByRole('button',{name:'Desfazer',exact:true}).click();await expect(length).toHaveValue('1950');
+ await page.getByRole('button',{name:'Refazer',exact:true}).click();await expect(length).toHaveValue('2100');
+ await page.locator('summary').filter({hasText:'Reutilizar uma peça personalizada'}).click();
+ await page.getByRole('button',{name:'Duplicar como peça separada'}).click();
+ await expect(page.getByLabel('Módulo',{exact:true})).toHaveValue('nose-copy-3');
+ await page.getByTestId('viewport').locator('canvas').waitFor();
+ await expect(page.getByTestId('viewport')).toHaveAttribute('data-mesh-current','true',{timeout:60000});
+ await expect(page.getByTestId('viewport')).toHaveAttribute('data-separate-parts','1');
+ await page.getByLabel('Módulo',{exact:true}).selectOption('nose');
+ await page.getByRole('button',{name:'Adicionar e conectar'}).click();
+ await expect(page.getByLabel('Módulo',{exact:true})).toHaveValue('volume-4');
+ await expect(length).toHaveValue('500');
+ await length.fill('750');await length.press('Enter');
+ await expect(length).toHaveValue('750');
+ await expect(page.getByTestId('viewport')).toHaveAttribute('data-mesh-current','true',{timeout:60000});
+ const download=page.waitForEvent('download');await page.getByRole('button',{name:'Salvar projeto',exact:true}).click();
+ await mkdir('test-results',{recursive:true});await (await download).saveAs('test-results/modular.caebody');
+ const saved=JSON.parse(await readFile('test-results/modular.caebody','utf8'));assert.equal(saved.modularBody.modules.length,5);
+ await page.getByRole('button',{name:'Remover módulo selecionado'}).click();
+ await expect(page.getByLabel('Módulo',{exact:true}).locator('option')).toHaveCount(4);
+ await page.getByRole('button',{name:'Desfazer',exact:true}).click();
+ await expect(page.getByLabel('Módulo',{exact:true}).locator('option')).toHaveCount(5);
+ await page.reload();await page.getByRole('heading',{name:'Composição modular'}).waitFor();
+ await expect(page.getByLabel('Módulo',{exact:true}).locator('option')).toHaveCount(5);
+ await page.getByLabel('Módulo',{exact:true}).selectOption('volume-4');
+ await expect(page.getByTestId('viewport')).toHaveAttribute('data-mesh-current','true',{timeout:60000});
+ const handle=page.getByRole('slider',{name:'Arrastar Comprimento do módulo',exact:true});
+ await handle.press('ArrowRight');await expect(length).toHaveValue('760');
+ await page.getByRole('button',{name:'Desfazer',exact:true}).click();await expect(length).toHaveValue('750');
+ await page.getByRole('button',{name:'Enquadrar',exact:true}).click();
+ const dragHandle=await handle.boundingBox();assert.ok(dragHandle);
+ await page.mouse.move(dragHandle.x+dragHandle.width/2,dragHandle.y+dragHandle.height/2);
+ await page.mouse.down();await page.mouse.move(dragHandle.x+80,dragHandle.y+10,{steps:5});await page.mouse.up();
+ assert.notEqual(await length.inputValue(),'750');
+ await page.getByRole('button',{name:'Desfazer',exact:true}).click();await expect(length).toHaveValue('750');
+ // Clique na malha deve selecionar uma parte, sem reconstruir o projeto.
+ await page.getByRole('button',{name:'Superior',exact:true}).click();await page.getByRole('button',{name:'Enquadrar',exact:true}).click();
+ await page.getByLabel('Módulo',{exact:true}).selectOption('volume-4');
+ const canvas=await page.getByTestId('viewport').locator('canvas').boundingBox();assert.ok(canvas);
+ let picked=false;
+ for(const [rx,ry] of [[.4,.5],[.5,.55],[.4,.6],[.55,.65],[.5,.4],[.35,.4]]){
+  await page.mouse.click(canvas.x+canvas.width*rx,canvas.y+canvas.height*ry);
+  if(await page.getByLabel('Módulo',{exact:true}).inputValue()!=='volume-4'){picked=true;break;}
+ }
+ assert.ok(picked,'clique na malha seleciona módulo');
+ const glb=page.waitForEvent('download');await page.getByRole('button',{name:'Exportar GLB ↗'}).click();await (await glb).saveAs('test-results/modular.glb');
+ assert.ok((await readFile('test-results/modular.glb')).byteLength>1000);
+ await page.getByRole('button',{name:'3D',exact:true}).click();await page.getByRole('button',{name:'Enquadrar',exact:true}).click();
+ await page.screenshot({path:'test-results/modular-body.png',fullPage:true});
+ await page.getByRole('button',{name:'Novo',exact:true}).click();
+ await page.getByRole('tab',{name:'Macro',exact:true}).click();await page.getByRole('tab',{name:'Volumes',exact:true}).click();
+ await page.locator('summary').filter({hasText:'Laboratório anterior por bordas'}).click();
+ await page.getByRole('button',{name:'Base modular livre',exact:true}).click();
+ await expect(page.getByLabel('Módulo',{exact:true})).toHaveValue('base');
+ for(const id of ['cabin','tail']){await page.getByLabel('Forma do módulo',{exact:true}).selectOption(id);await page.getByRole('button',{name:'Adicionar e conectar'}).click();}
+ await page.getByLabel('Módulo',{exact:true}).selectOption('base');await page.getByLabel('Forma do módulo',{exact:true}).selectOption('pontoon');
+ await expect(page.getByLabel('Borda de encaixe',{exact:true})).toHaveValue('side');
+ await page.getByRole('button',{name:'Adicionar e conectar'}).click();
+ await expect(page.getByTestId('viewport')).toHaveAttribute('data-mesh-current','true',{timeout:60000});
+ await expect(page.getByLabel('Módulo',{exact:true}).locator('option')).toHaveCount(4);
+ await expect(page.getByRole('button',{name:'Exportar GLB ↗'})).toBeEnabled();
+ await page.getByRole('button',{name:'Enquadrar',exact:true}).click();
+ await page.screenshot({path:'test-results/modular-catalog.png',fullPage:true});
+ await page.locator('summary').filter({hasText:'Refinar pontos e transições'}).click();
+ const pointX=page.getByRole('spinbutton',{name:'Ponto X: valor',exact:true}),oldX=await pointX.inputValue();
+ await pointX.fill(String(Number(oldX)+10));await pointX.press('Enter');
+ await page.getByRole('button',{name:'Desfazer',exact:true}).click();await expect(pointX).toHaveValue(oldX);
+ assert.deepEqual(errors,[]);console.log('Modular UI: dimensões, histórico, cópia independente, arquivo e recuperação OK.');
+}finally{await browser.close();await server.close();}

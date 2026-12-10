@@ -5,6 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' ws://127.0.0.1:5173; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <title>Caetech Bodyworks</title>
+    <style>
+      #boot-screen{position:fixed;inset:0;z-index:10000;display:grid;place-content:center;justify-items:center;gap:16px;background:#18181b;color:#e5e7eb;font:14px system-ui,sans-serif;text-align:center}
+      #boot-screen strong{font-size:18px;letter-spacing:.12em}#boot-screen p{margin:0;color:#a1a1aa}
+      .boot-spinner{width:32px;height:32px;border:3px solid #35363b;border-top-color:#8edaff;border-radius:50%;animation:boot-spin .9s linear infinite}
+      @keyframes boot-spin{to{transform:rotate(360deg)}}
+      @media(prefers-reduced-motion:reduce){.boot-spinner{animation:none}}
+    </style>
   </head>
-  <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+  <body>
+    <div id="boot-screen" role="status" aria-live="polite" aria-label="Carregando Caetech Bodyworks">
+      <strong>CAETECH / BODYWORKS</strong>
+      <span class="boot-spinner" aria-hidden="true"></span>
+      <p>Preparando o editor e a carroceria…</p>
+    </div>
+    <div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
 </html>

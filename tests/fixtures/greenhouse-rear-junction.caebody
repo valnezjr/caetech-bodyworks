@@ -1,0 +1,1371 @@
+{
+  "format": "caetech-bodyworks",
+  "version": 3,
+  "units": "mm",
+  "axes": "X-longitudinal_Y-up_Z-lateral",
+  "name": "Regress\u00e3o das jun\u00e7\u00f5es traseiras da Greenhouse",
+  "length": 4317,
+  "floor": 260,
+  "wheelArches": {
+    "enabled": true,
+    "radius": 380,
+    "depth": 240
+  },
+  "wheelbase": 2700,
+  "sections": [
+    {
+      "id": "section-1",
+      "name": "Frente",
+      "t": 0,
+      "width": 1360,
+      "roof": 770,
+      "shoulder": 612,
+      "roofRatio": 0.75,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ]
+    },
+    {
+      "id": "section-2",
+      "name": "Cap",
+      "t": 0.12,
+      "width": 1800,
+      "roof": 933,
+      "shoulder": 777,
+      "roofRatio": 0.78,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ]
+    },
+    {
+      "id": "section-3",
+      "name": "Base do para-brisa",
+      "t": 0.29196721311475404,
+      "width": 1860,
+      "roof": 1188,
+      "shoulder": 1001,
+      "roofRatio": 0.78,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ]
+    },
+    {
+      "id": "section-4",
+      "name": "Cabine dianteira",
+      "t": 0.38147540983606565,
+      "width": 1840,
+      "roof": 1420,
+      "shoulder": 830,
+      "roofRatio": 0.65,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ]
+    },
+    {
+      "id": "section-5",
+      "name": "Cabine traseira",
+      "t": 0.5191803278688528,
+      "width": 1840,
+      "roof": 1420,
+      "shoulder": 840,
+      "roofRatio": 0.66,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 39,
+          "dz": 58,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ]
+    },
+    {
+      "id": "section-6",
+      "name": "Traseira superior",
+      "t": 0.6362295081967215,
+      "width": 1820,
+      "roof": 1316,
+      "shoulder": 1068,
+      "roofRatio": 0.75,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ]
+    },
+    {
+      "id": "section-7",
+      "name": "Traseira",
+      "t": 1,
+      "width": 1500,
+      "roof": 1142,
+      "shoulder": 895,
+      "roofRatio": 0.78,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "architecture": "one-volume",
+    "enginePosition": "front",
+    "cabinStart": 0.23,
+    "cabinEnd": 0.65,
+    "volumes": {
+      "front": {
+        "width": 1.02,
+        "height": 1
+      },
+      "cabin": {
+        "width": 0.98,
+        "height": 1
+      },
+      "rear": {
+        "width": 1.01,
+        "height": 1
+      }
+    }
+  },
+  "characterLines": [],
+  "frontOverhang": 684,
+  "endBezier": {
+    "front": {
+      "roof-edge": {
+        "density": 0,
+        "knots": [
+          {
+            "u": 0,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ]
+          },
+          {
+            "u": 0.25,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ]
+          },
+          {
+            "u": 0.5,
+            "value": [
+              -99.80600442359992,
+              41.79453806196376
+            ],
+            "incoming": [
+              -99.80600442359992,
+              41.79453806196376
+            ],
+            "outgoing": [
+              -99.80600442359992,
+              41.79453806196376
+            ]
+          },
+          {
+            "u": 0.75,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ]
+          },
+          {
+            "u": 1,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "shoulder": {
+        "density": 0,
+        "knots": [
+          {
+            "u": 0,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ]
+          },
+          {
+            "u": 0.30022743313826966,
+            "value": [
+              -10.843642334148171,
+              0
+            ],
+            "incoming": [
+              -10.843642334148171,
+              0
+            ],
+            "outgoing": [
+              -10.843642334148171,
+              0
+            ]
+          },
+          {
+            "u": 0.5,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ]
+          },
+          {
+            "u": 0.6997725668617303,
+            "value": [
+              -10.843642334148171,
+              0
+            ],
+            "incoming": [
+              -10.843642334148171,
+              0
+            ],
+            "outgoing": [
+              -10.843642334148171,
+              0
+            ]
+          },
+          {
+            "u": 1,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    "rear": {
+      "roof-edge": {
+        "density": 0,
+        "knots": [
+          {
+            "u": 0,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              130.77475310552882,
+              -11.009729918603739
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "outgoingU": 0.07915504878554691
+          },
+          {
+            "u": 0.25,
+            "value": [
+              0,
+              -53.006276044219064
+            ],
+            "incoming": [
+              0,
+              -53.006276044219064
+            ],
+            "outgoing": [
+              0,
+              -53.006276044219064
+            ]
+          },
+          {
+            "u": 0.5,
+            "value": [
+              0,
+              -53.006276044219064
+            ],
+            "incoming": [
+              0,
+              -53.006276044219064
+            ],
+            "outgoing": [
+              0,
+              -53.006276044219064
+            ]
+          },
+          {
+            "u": 0.75,
+            "value": [
+              0,
+              -53.006276044219064
+            ],
+            "incoming": [
+              0,
+              -53.006276044219064
+            ],
+            "outgoing": [
+              0,
+              -53.006276044219064
+            ]
+          },
+          {
+            "u": 1,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              130.77475310552882,
+              -11.009729918603739
+            ],
+            "outgoing": [
+              0,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "incomingU": 0.9208449512144531
+          }
+        ],
+        "basis": "physical"
+      },
+      "shoulder": {
+        "density": 0,
+        "knots": [
+          {
+            "u": 0,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ]
+          },
+          {
+            "u": 0.2959904259071998,
+            "value": [
+              -8.352037471389849,
+              0
+            ],
+            "incoming": [
+              -8.352037471389849,
+              0
+            ],
+            "outgoing": [
+              -8.352037471389849,
+              0
+            ]
+          },
+          {
+            "u": 0.5,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ]
+          },
+          {
+            "u": 0.7040095740928002,
+            "value": [
+              -8.352037471389849,
+              0
+            ],
+            "incoming": [
+              -8.352037471389849,
+              0
+            ],
+            "outgoing": [
+              -8.352037471389849,
+              0
+            ]
+          },
+          {
+            "u": 1,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "endSilhouette": {
+    "front": {
+      "density": 0,
+      "knots": [
+        {
+          "u": 0,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            0
+          ],
+          "outgoing": [
+            99.66419039672436,
+            -4.273117701463436
+          ]
+        },
+        {
+          "u": 0.25,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            0
+          ],
+          "outgoing": [
+            0,
+            0
+          ]
+        },
+        {
+          "u": 0.5,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            0
+          ],
+          "outgoing": [
+            0,
+            0
+          ]
+        },
+        {
+          "u": 0.75,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            0
+          ],
+          "outgoing": [
+            0,
+            0
+          ]
+        },
+        {
+          "u": 1,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            0
+          ],
+          "outgoing": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "rear": {
+      "density": 0,
+      "knots": [
+        {
+          "u": 0,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            0
+          ],
+          "outgoing": [
+            0,
+            0
+          ]
+        },
+        {
+          "u": 0.25,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            0
+          ],
+          "outgoing": [
+            0,
+            0
+          ]
+        },
+        {
+          "u": 0.5,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            0
+          ],
+          "outgoing": [
+            0,
+            0
+          ]
+        },
+        {
+          "u": 0.75,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            0
+          ],
+          "outgoing": [
+            0,
+            0
+          ]
+        },
+        {
+          "u": 1,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            0
+          ],
+          "outgoing": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "endFlow": {
+    "front": 1,
+    "rear": 1
+  },
+  "endCaps": {
+    "front": {
+      "roof-edge": 90,
+      "shoulder": 120,
+      "widest": 140,
+      "rocker": 120,
+      "underbody": 90
+    },
+    "rear": {
+      "roof-edge": 70,
+      "shoulder": 100,
+      "widest": 120,
+      "rocker": 100,
+      "underbody": 70
+    }
+  },
+  "designBezier": {
+    "roof-center": {
+      "density": 0,
+      "knots": [
+        {
+          "u": 0,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            0
+          ],
+          "outgoing": [
+            0,
+            0
+          ]
+        },
+        {
+          "u": 0.21535618770808915,
+          "value": [
+            -18.49612217247295,
+            0
+          ],
+          "incoming": [
+            -18.49612217247295,
+            0
+          ],
+          "outgoing": [
+            29.88688487308582,
+            0
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": 0,
+            "outgoing": 0
+          },
+          "outgoingU": 0.27292975135020114
+        },
+        {
+          "u": 0.3903202581259377,
+          "value": [
+            -103.63918565453378,
+            0
+          ],
+          "incoming": [
+            -134.15168318081555,
+            0
+          ],
+          "outgoing": [
+            -81.39230492366164,
+            0
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": -2.2737367544323206e-13,
+            "outgoing": -3.410605131648481e-13
+          },
+          "incomingU": 0.30517719051714387,
+          "outgoingU": 0.4523986792227975
+        },
+        {
+          "u": 0.6,
+          "value": [
+            -37.181671625074614,
+            0
+          ],
+          "incoming": [
+            -37.181671625074614,
+            0
+          ],
+          "outgoing": [
+            -37.181671625074614,
+            0
+          ]
+        },
+        {
+          "u": 0.7476325065641541,
+          "value": [
+            -79.9130835826993,
+            0
+          ],
+          "incoming": [
+            -58.97058069299101,
+            0
+          ],
+          "outgoing": [
+            -115.97740037483891,
+            0
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": -2.2737367544323206e-13,
+            "outgoing": 0
+          },
+          "incomingU": 0.6995578757412109,
+          "outgoingU": 0.8304200666182016
+        },
+        {
+          "u": 1,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            0
+          ],
+          "outgoing": [
+            0,
+            0
+          ]
+        }
+      ],
+      "basis": "physical"
+    },
+    "roof-edge": {
+      "density": 0,
+      "knots": [
+        {
+          "u": 0,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            0
+          ],
+          "outgoing": [
+            0,
+            0
+          ]
+        },
+        {
+          "u": 0.2,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            0
+          ],
+          "outgoing": [
+            0,
+            0
+          ]
+        },
+        {
+          "u": 0.4,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            0
+          ],
+          "outgoing": [
+            -64.5860359165597,
+            15.773384549572825
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": 0,
+            "outgoing": 2.842170943040401e-14
+          },
+          "outgoingU": 0.4782719995659814
+        },
+        {
+          "u": 0.6,
+          "value": [
+            -49.43939836545337,
+            -36.756430258927594
+          ],
+          "incoming": [
+            -49.43959556751679,
+            -11.642762708938221
+          ],
+          "outgoing": [
+            -49.43922420270269,
+            -58.93604309305897
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": 1.9895196601282805e-13,
+            "outgoing": 2.2737367544323206e-13
+          },
+          "incomingU": 0.5246444506870331,
+          "outgoingU": 0.6665516856643107
+        },
+        {
+          "u": 0.8,
+          "value": [
+            -79.16363109627764,
+            -91.84191805777732
+          ],
+          "incoming": [
+            -63.91704726089438,
+            -68.41775902062432
+          ],
+          "outgoing": [
+            -96.07261440286447,
+            -117.82011215072941
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": -2.2737367544323206e-13,
+            "outgoing": -4.547473508864641e-13
+          },
+          "incomingU": 0.7336798747287424,
+          "outgoingU": 0.8735512888139554
+        },
+        {
+          "u": 1,
+          "value": [
+            -160.98747283537045,
+            -176.05852546167534
+          ],
+          "incoming": [
+            -203.97336771499556,
+            -143.2937137672685
+          ],
+          "outgoing": [
+            -160.98747283537045,
+            -176.05852546167534
+          ],
+          "axial": {
+            "value": -79.88651390740003,
+            "incoming": -79.88651390740006,
+            "outgoing": -79.88651390740003
+          },
+          "incomingU": 0.9469573386779394
+        }
+      ],
+      "basis": "physical"
+    },
+    "shoulder": {
+      "density": 0,
+      "knots": [
+        {
+          "u": 0,
+          "value": [
+            0,
+            -65.49496553444317
+          ],
+          "incoming": [
+            0,
+            -65.49496553444317
+          ],
+          "outgoing": [
+            0,
+            -65.49496553444317
+          ]
+        },
+        {
+          "u": 0.2,
+          "value": [
+            0,
+            -65.49496553444317
+          ],
+          "incoming": [
+            0,
+            -65.49496553444317
+          ],
+          "outgoing": [
+            0,
+            -65.49496553444317
+          ]
+        },
+        {
+          "u": 0.4,
+          "value": [
+            0,
+            -65.49496553444317
+          ],
+          "incoming": [
+            0,
+            -65.49496553444317
+          ],
+          "outgoing": [
+            0,
+            -65.49496553444317
+          ]
+        },
+        {
+          "u": 0.6671810043054841,
+          "value": [
+            -48.525969990383146,
+            -73.22454564616203
+          ],
+          "incoming": [
+            -326.52580281399605,
+            -70.19161553754054
+          ],
+          "outgoing": [
+            35.909449114097924,
+            -74.14572146930925
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": -1.1368683772161603e-13,
+            "outgoing": 1.1368683772161603e-13
+          },
+          "incomingU": 0.5341004568122347,
+          "outgoingU": 0.7076008552389048
+        },
+        {
+          "u": 0.8,
+          "value": [
+            62.160605895904155,
+            -65.49496553444328
+          ],
+          "incoming": [
+            57.360699075105,
+            -65.89409362197046
+          ],
+          "outgoing": [
+            67.01166222657469,
+            -65.0915841964229
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": -1.1368683772161603e-13,
+            "outgoing": -2.2737367544323206e-13
+          },
+          "incomingU": 0.7331904624989526,
+          "outgoingU": 0.8675214836336476
+        },
+        {
+          "u": 1,
+          "value": [
+            4.547473508864641e-13,
+            -65.49496553444328
+          ],
+          "incoming": [
+            38.99721053401572,
+            -64.24209742960568
+          ],
+          "outgoing": [
+            4.547473508864641e-13,
+            -65.49496553444328
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": -2.2737367544323206e-13,
+            "outgoing": 0
+          },
+          "incomingU": 0.9363335702848765
+        }
+      ],
+      "basis": "physical"
+    }
+  }
+}

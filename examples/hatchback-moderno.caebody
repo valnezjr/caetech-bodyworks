@@ -1,0 +1,523 @@
+{
+  "format": "caetech-bodyworks",
+  "version": 3,
+  "units": "mm",
+  "axes": "X-longitudinal_Y-up_Z-lateral",
+  "name": "Hatchback moderno · validação",
+  "length": 4250,
+  "floor": 210,
+  "wheelArches": {
+    "enabled": true,
+    "radius": 350,
+    "depth": 220
+  },
+  "wheelbase": 2620,
+  "sections": [
+    {
+      "id": "hatch-section-1",
+      "name": "Frente",
+      "t": 0,
+      "width": 1560,
+      "roof": 690,
+      "shoulder": 590,
+      "roofRatio": 0.78,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ]
+    },
+    {
+      "id": "hatch-section-2",
+      "name": "Capô",
+      "t": 0.12,
+      "width": 1750,
+      "roof": 800,
+      "shoulder": 700,
+      "roofRatio": 0.76,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ]
+    },
+    {
+      "id": "hatch-section-3",
+      "name": "Base do para-brisa",
+      "t": 0.3,
+      "width": 1810,
+      "roof": 950,
+      "shoulder": 840,
+      "roofRatio": 0.74,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ]
+    },
+    {
+      "id": "hatch-section-4",
+      "name": "Cabine dianteira",
+      "t": 0.44,
+      "width": 1800,
+      "roof": 1470,
+      "shoulder": 960,
+      "roofRatio": 0.73,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ]
+    },
+    {
+      "id": "hatch-section-5",
+      "name": "Cabine traseira",
+      "t": 0.64,
+      "width": 1790,
+      "roof": 1500,
+      "shoulder": 1000,
+      "roofRatio": 0.72,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ]
+    },
+    {
+      "id": "hatch-section-6",
+      "name": "Coluna traseira",
+      "t": 0.84,
+      "width": 1770,
+      "roof": 1380,
+      "shoulder": 1020,
+      "roofRatio": 0.72,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ]
+    },
+    {
+      "id": "hatch-section-7",
+      "name": "Traseira",
+      "t": 1,
+      "width": 1620,
+      "roof": 1080,
+      "shoulder": 950,
+      "roofRatio": 0.76,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "architecture": "two-volume",
+    "enginePosition": "front",
+    "cabinStart": 0.28,
+    "cabinEnd": 0.94,
+    "volumes": {
+      "front": {
+        "width": 1,
+        "height": 1
+      },
+      "cabin": {
+        "width": 1,
+        "height": 1
+      },
+      "rear": {
+        "width": 1,
+        "height": 1
+      }
+    }
+  },
+  "characterLines": [],
+  "surfaceTreatments": {
+    "roof-edge": {
+      "kind": "integrated",
+      "width": 100
+    },
+    "widest": {
+      "kind": "rounded",
+      "width": 80
+    },
+    "rocker": {
+      "kind": "marked",
+      "width": 80
+    }
+  },
+  "endCaps": {
+    "front": {
+      "roof-edge": 90,
+      "shoulder": 120,
+      "widest": 140,
+      "rocker": 120,
+      "underbody": 90
+    },
+    "rear": {
+      "roof-edge": 70,
+      "shoulder": 100,
+      "widest": 120,
+      "rocker": 100,
+      "underbody": 70
+    }
+  }
+}

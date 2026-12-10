@@ -1,0 +1,782 @@
+{
+  "format": "caetech-bodyworks",
+  "version": 3,
+  "units": "mm",
+  "axes": "X-longitudinal_Y-up_Z-lateral",
+  "surfaceLoops": [
+    {
+      "id": "8892b629-5d28-4738-9f9b-ccfbe79cf94f",
+      "name": "Janela lateral",
+      "kind": "window",
+      "enabled": true,
+      "mirror": true,
+      "visible": true,
+      "width": 6,
+      "depth": 1,
+      "contour": {
+        "density": 0,
+        "knots": [
+          {
+            "u": 0,
+            "value": [
+              0.4099999962582863,
+              1.1964329722117117
+            ],
+            "incoming": [
+              0.4099999962582863,
+              1.3975988873599174
+            ],
+            "outgoing": [
+              0.46999999456376557,
+              1.197563216020685
+            ]
+          },
+          {
+            "u": 0.25,
+            "value": [
+              0.589999991174724,
+              1.1998237036386319
+            ],
+            "incoming": [
+              0.5299999928692448,
+              1.1986934598296586
+            ],
+            "outgoing": [
+              0.589999991174724,
+              1.3998429808248858
+            ]
+          },
+          {
+            "u": 0.5,
+            "value": [
+              0.5899999911747241,
+              1.7998815351973938
+            ],
+            "incoming": [
+              0.5899999911747241,
+              1.59986225801114
+            ],
+            "outgoing": [
+              0.5299999928692448,
+              1.7998979293503723
+            ]
+          },
+          {
+            "u": 0.75,
+            "value": [
+              0.4099999962582863,
+              1.799930717656329
+            ],
+            "incoming": [
+              0.46999999456376557,
+              1.7999143235033506
+            ],
+            "outgoing": [
+              0.4099999962582863,
+              1.5987648025081234
+            ]
+          },
+          {
+            "u": 1,
+            "value": [
+              0.4099999962582863,
+              1.1964329722117117
+            ],
+            "incoming": [
+              0.4099999962582863,
+              1.3975988873599174
+            ],
+            "outgoing": [
+              0.46999999456376557,
+              1.197563216020685
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "0d3516f8-5710-44b3-8b04-55cbdeb869c4",
+      "name": "Porta",
+      "kind": "panel",
+      "enabled": true,
+      "mirror": true,
+      "visible": true,
+      "width": 3,
+      "depth": 8,
+      "contour": {
+        "density": 0,
+        "knots": [
+          {
+            "u": 0,
+            "value": [
+              0.3500000158197416,
+              1.0752473792861872
+            ],
+            "incoming": [
+              0.3500000158197416,
+              2.083497512163099
+            ],
+            "outgoing": [
+              0.4499999963811879,
+              1.0668315811586904
+            ]
+          },
+          {
+            "u": 0.25,
+            "value": [
+              0.6499999575040805,
+              1.0499999849036967
+            ],
+            "incoming": [
+              0.5499999769426341,
+              1.0584157830311935
+            ],
+            "outgoing": [
+              0.6499999575040805,
+              2.066665915908106
+            ]
+          },
+          {
+            "u": 0.5,
+            "value": [
+              0.6499999575040805,
+              4.099997777916926
+            ],
+            "incoming": [
+              0.6499999575040805,
+              3.0833318469125164
+            ],
+            "outgoing": [
+              0.5499999769426341,
+              4.099997777916925
+            ]
+          },
+          {
+            "u": 0.75,
+            "value": [
+              0.3500000158197416,
+              4.099997777916923
+            ],
+            "incoming": [
+              0.4499999963811879,
+              4.099997777916924
+            ],
+            "outgoing": [
+              0.3500000158197416,
+              3.0917476450400114
+            ]
+          },
+          {
+            "u": 1,
+            "value": [
+              0.3500000158197416,
+              1.0752473792861872
+            ],
+            "incoming": [
+              0.3500000158197416,
+              2.083497512163099
+            ],
+            "outgoing": [
+              0.4499999963811879,
+              1.0668315811586904
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "centerSymmetry": true,
+      "id": "ae27a20b-bbef-4a94-a1c3-d3f8aefebfab",
+      "name": "Para-brisa",
+      "kind": "window",
+      "enabled": true,
+      "mirror": false,
+      "visible": true,
+      "width": 6,
+      "depth": 1,
+      "contour": {
+        "density": 0,
+        "knots": [
+          {
+            "u": 0,
+            "value": [
+              0.2900000211677742,
+              0
+            ],
+            "incoming": [
+              0.326666674765331,
+              0
+            ],
+            "outgoing": [
+              0.2900000211677742,
+              0.2333553003589769
+            ]
+          },
+          {
+            "u": 0.25,
+            "value": [
+              0.2957192590676372,
+              0.7555544021099326
+            ],
+            "incoming": [
+              0.2957192590676372,
+              0.5221991017509557
+            ],
+            "outgoing": [
+              0.33238591266519396,
+              0.7551212676330287
+            ]
+          },
+          {
+            "u": 0.5,
+            "value": [
+              0.39999998196044456,
+              0.6987664976462189
+            ],
+            "incoming": [
+              0.3633333283628878,
+              0.6991996321231229
+            ],
+            "outgoing": [
+              0.39999998196044456,
+              0.46584433176414597
+            ]
+          },
+          {
+            "u": 0.75,
+            "value": [
+              0.3999999819604446,
+              0
+            ],
+            "incoming": [
+              0.3999999819604446,
+              0.23292216588207296
+            ],
+            "outgoing": [
+              0.3633333283628878,
+              0
+            ]
+          },
+          {
+            "u": 1,
+            "value": [
+              0.2900000211677742,
+              0
+            ],
+            "incoming": [
+              0.326666674765331,
+              0
+            ],
+            "outgoing": [
+              0.2900000211677742,
+              0.2333553003589769
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "name": "Regressão da costura central",
+  "length": 4400,
+  "floor": 260,
+  "wheelArches": {
+    "enabled": true,
+    "radius": 380,
+    "depth": 240
+  },
+  "wheelbase": 2700,
+  "sections": [
+    {
+      "id": "section-1",
+      "name": "Frente",
+      "t": 0,
+      "width": 1360,
+      "roof": 680,
+      "shoulder": 550,
+      "roofRatio": 0.75,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ]
+    },
+    {
+      "id": "section-2",
+      "name": "Capô",
+      "t": 0.12,
+      "width": 1800,
+      "roof": 820,
+      "shoulder": 690,
+      "roofRatio": 0.78,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ]
+    },
+    {
+      "id": "section-3",
+      "name": "Base do para-brisa",
+      "t": 0.32,
+      "width": 1860,
+      "roof": 910,
+      "shoulder": 780,
+      "roofRatio": 0.78,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ]
+    },
+    {
+      "id": "section-4",
+      "name": "Cabine dianteira",
+      "t": 0.45,
+      "width": 1840,
+      "roof": 1420,
+      "shoulder": 830,
+      "roofRatio": 0.65,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ]
+    },
+    {
+      "id": "section-5",
+      "name": "Cabine traseira",
+      "t": 0.65,
+      "width": 1840,
+      "roof": 1400,
+      "shoulder": 830,
+      "roofRatio": 0.66,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ]
+    },
+    {
+      "id": "section-6",
+      "name": "Traseira superior",
+      "t": 0.82,
+      "width": 1820,
+      "roof": 940,
+      "shoulder": 780,
+      "roofRatio": 0.75,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ]
+    },
+    {
+      "id": "section-7",
+      "name": "Traseira",
+      "t": 1,
+      "width": 1500,
+      "roof": 760,
+      "shoulder": 620,
+      "roofRatio": 0.78,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "architecture": "two-and-half-volume",
+    "enginePosition": "front",
+    "cabinStart": 0.32,
+    "cabinEnd": 0.72,
+    "volumes": {
+      "front": {
+        "width": 1,
+        "height": 1
+      },
+      "cabin": {
+        "width": 1,
+        "height": 1
+      },
+      "rear": {
+        "width": 1,
+        "height": 1
+      }
+    }
+  },
+  "characterLines": [],
+  "endCaps": {
+    "front": {
+      "roof-edge": 90,
+      "shoulder": 120,
+      "widest": 140,
+      "rocker": 120,
+      "underbody": 90
+    },
+    "rear": {
+      "roof-edge": 70,
+      "shoulder": 100,
+      "widest": 120,
+      "rocker": 100,
+      "underbody": 70
+    }
+  }
+}

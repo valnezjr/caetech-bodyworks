@@ -1,8 +1,70 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildMesh, sampleSection, validateMesh, wheelArchIssues } from '../src/core/geometry.ts';
+import { buildMesh, sampleSection, sectionPoints, validateMesh, wheelArchIssues } from '../src/core/geometry.ts';
 import { createProject, insertSection, parseProject, readProject, serializeProject } from '../src/core/project.ts';
 import * as H from '../src/core/history.ts';
+import {overhangs,axlePositions,setOverhang,resizeDimensions} from '../src/core/project.ts';
+import {bodyPresets,createBodyPreset} from '../src/core/body-presets.ts';
+import {canvasPaths,moveCanvasPoints} from '../src/core/canvas-edit.ts';
+import {shapePenalty} from '../src/core/edit-constraints.ts';
+import {wheelShoulderHeight,archCenter} from '../src/core/wheel-design.ts';
+import type {CanvasTool} from '../src/core/canvas-edit.ts';
+
+test('bases de carroceria e época geram formas distintas e continuam editáveis sem vínculo ao preset',()=>{
+  const shapes=new Set<string>();
+  for(const definition of bodyPresets){
+    const p=createBodyPreset(definition.id),mesh=buildMesh(p);
+    assert.deepEqual(wheelArchIssues(p),[],definition.id);assert.deepEqual(validateMesh(mesh),[],definition.id);
+    shapes.add(JSON.stringify(mesh.positions));assert.deepEqual(readProject(serializeProject(p)),p);
+    const snapshot=serializeProject(p),tool:CanvasTool={layer:'meso',kind:'design',line:'shoulder',volume:'front',parameter:'roof',section:p.sections[0].id,character:''};
+    const before=canvasPaths(p,tool)[0].point(0),edited=moveCanvasPoints(p,tool,[{path:0,knot:0}],[70,0,0]);
+    assert.ok(Math.abs(canvasPaths(edited,tool)[0].point(0)[0]-before[0]-70)<1e-6,definition.id);
+    assert.deepEqual(validateMesh(buildMesh(edited)),[]);assert.equal(serializeProject(p),snapshot);
+    assert.deepEqual(createBodyPreset(definition.id),p,'a base não compartilha autoria mutável');
+  }
+  assert.equal(shapes.size,bodyPresets.length);
+});
+
+test('base LMH mantém ombros acima do capô nos dois eixos e cabine compacta',()=>{
+  const p=createBodyPreset('lmh');
+  for(const axle of ['front','rear'] as const){
+    const x=archCenter(p,axle),s=sampleSection(p,x/p.length+.5);
+    assert.ok(wheelShoulderHeight(p,x)>s.roof+150);
+  }
+  const front=sampleSection(p,p.layout.cabinStart-.1),cabin=sampleSection(p,.51);
+  assert.ok(cabin.roof>front.roof+300);assert.ok(cabin.roofRatio<.5);
+  assert.equal(p.layout.enginePosition,'rear-mid');
+  assert.ok(p.floor<100,'a base deve permitir a postura baixa observada nas referências');
+  const middle=sectionPoints(p,sampleSection(p,.485));
+  assert.ok(middle[1][2]*2<900,'o canopy deve ser estreito');
+  assert.ok(middle[3][1]<wheelShoulderHeight(p,archCenter(p,'front'))-100,'o pontão deve descer entre as rodas sem formar um vale excessivo');
+  assert.ok(middle[4][2]<middle[3][2]-50,'o pontão deve ter rebaixo lateral moderado');
+  assert.equal(shapePenalty(p),0);assert.equal(p.sideWindows?.enabled,true);
+
+  const copy=createBodyPreset('lmh');p.designBezier!.widest!.knots[3].value[0]+=20;
+  assert.notDeepEqual(p.designBezier,copy.designBezier);
+});
+
+test('overhangs independentes mantêm entre-eixos, autoria e fechamento com eixos assimétricos',()=>{
+  const p=createProject();assert.deepEqual(overhangs(p),{front:850,rear:850});
+  for(const end of ['front','rear'] as const){
+    const next=setOverhang(p,end,1100),spans=overhangs(next),axles=axlePositions(next);
+    assert.equal(next.length,4650);assert.equal(next.wheelbase,p.wheelbase);
+    assert.equal(spans[end],1100);assert.equal(spans[end==='front'?'rear':'front'],850);
+    assert.equal(axles[0]+next.length/2,spans.front);assert.equal(next.length/2-axles[1],spans.rear);
+    assert.equal(axles[1]-axles[0],p.wheelbase);assert.deepEqual(next.sections,p.sections);
+    assert.deepEqual(readProject(serializeProject(next)),next);
+    const mesh=buildMesh(next),solid=buildMesh({...next,wheelArches:{...next.wheelArches,enabled:false}});
+    assert.deepEqual(wheelArchIssues(next),[]);assert.deepEqual(validateMesh(mesh),[]);
+    for(const x of axles)assert.ok(outerZ(solid,x/1000,.5)-outerZ(mesh,x/1000,.5)>.20,'recortes acompanham os eixos assimétricos');
+    let history=H.change(H.history(p),next);history=H.undo(history);assert.deepEqual(history.present,p);
+    assert.deepEqual(H.redo(history).present,next);
+    assert.deepEqual(overhangs(resizeDimensions(next,3300,2700)),{front:300,rear:300});
+  }
+  assert.throws(()=>setOverhang(p,'front',299));assert.throws(()=>setOverhang(p,'rear',NaN));
+  assert.throws(()=>parseProject({...p,frontOverhang:1401}));
+  assert.ok(wheelArchIssues(setOverhang(p,'front',350)).length);
+});
 
 test('projeto portátil preserva exatamente parâmetros e IDs',()=>{
   const p=createProject();
@@ -22,8 +84,8 @@ test('malha é fechada, orientada, simétrica, determinística e em metros',()=>
   assert.deepEqual(m,buildMesh(readProject(serializeProject(p))));
   const points:number[][]=[];
   for(let i=0;i<m.positions.length;i+=3) points.push(Array.from(m.positions.slice(i,i+3)));
-  assert.ok(Math.abs(Math.min(...points.map(p=>p[0]))+2.2)<1e-6);
-  assert.ok(Math.abs(Math.max(...points.map(p=>p[0]))-2.2)<1e-6);
+  assert.ok(Math.abs(Math.min(...points.map(p=>p[0]))+2.34)<1e-6);
+  assert.ok(Math.abs(Math.max(...points.map(p=>p[0]))-2.32)<1e-6);
   for (const [x,y,z] of points) assert.ok(points.some(p=>Math.abs(p[0]-x)<1e-6&&Math.abs(p[1]-y)<1e-6&&Math.abs(p[2]+z)<1e-6));
   const edges=new Map<string,number>();
   let volume=0;
@@ -73,7 +135,7 @@ test('arraste é uma operação reversível e nova edição descarta o refazer',
 test('projetos V1 migram sem adicionar recortes à forma anterior',()=>{
   const p=createProject(),{wheelArches,...old}=p;
   const migrated=parseProject({...old,version:1});
-  assert.equal(migrated.version,2);assert.equal(migrated.wheelArches.enabled,false);
+  assert.equal(migrated.version,3);assert.equal(migrated.wheelArches.enabled,false);
   assert.deepEqual(migrated.sections,p.sections);
   assert.deepEqual(buildMesh(migrated),buildMesh({...p,wheelArches:{...wheelArches,enabled:false}}));
   assert.throws(()=>parseProject({...p,wheelArches:{...wheelArches,enabled:'sim'}}));
@@ -122,7 +184,7 @@ test('arcos regeneram nos limites de raio e profundidade sem abrir a malha',()=>
     assert.deepEqual(validateMesh(buildMesh(p,subdivisions)),[],`raio ${radius}, profundidade ${depth}, resolução ${subdivisions}`);
   }
   const p=createProject();p.length=3000;p.wheelbase=2400;
-  assert.match(wheelArchIssues(p).join(' '),/balanços/);
+  assert.match(wheelArchIssues(p).join(' '),/overhangs/);
   const narrow=createProject();narrow.sections=narrow.sections.map(s=>({...s,width:500}));
   assert.match(wheelArchIssues(narrow).join(' '),/central/);
 });

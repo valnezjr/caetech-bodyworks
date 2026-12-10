@@ -1,0 +1,33 @@
+import {chromium} from '@playwright/test';
+import {preview} from 'vite';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const server=await preview({preview:{host:'127.0.0.1',port:5199,strictPort:true}});let browser;
+try{
+  browser=await chromium.launch({headless:true});const page=await browser.newPage({viewport:{width:1600,height:1080},acceptDownloads:true}),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
+  const button=name=>page.getByRole('button',{name,exact:true}),saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('bodyworks-recovery-v1')));
+  const ready=()=>page.waitForFunction(()=>[...document.querySelectorAll('button')].some(b=>b.textContent.includes('Exportar GLB')&&!b.disabled));
+  const download=async()=>{await ready();const event=page.waitForEvent('download');await button('Exportar GLB ↗').click();return readFile(await(await event).path());};
+  const json=bytes=>JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)).toString());
+  await page.goto('http://127.0.0.1:5199?editor=sections');await page.locator('canvas').waitFor();const initial=await saved();
+  await page.getByRole('tab',{name:'Micro',exact:true}).click();await page.getByRole('tab',{name:'Vidros e painéis',exact:true}).click();await page.getByText('Janelas laterais paramétricas anteriores',{exact:true}).click();await button('Gerar janelas laterais').click();await ready();
+  assert.equal((await saved()).sideWindows.band,'greenhouse');const generated=await saved();await button('Desfazer').click();assert.equal((await saved()).sideWindows,undefined);await button('Refazer').click();assert.deepEqual(await saved(),generated);
+  await page.getByText('Materiais',{exact:true}).click();
+  await page.getByRole('combobox',{name:'Acabamento das colunas',exact:true}).selectOption('black');
+  await page.getByText('Geração e colunas',{exact:true}).click();await button('Restaurar contornos das janelas').click();await page.getByText('Dimensões da geração',{exact:true}).click();
+  const input=page.getByRole('spinbutton',{name:'Largura da coluna B: valor',exact:true});await input.fill('100');await input.press('Enter');await ready();
+  const exported=await download(),gltf=json(exported),names=gltf.materials.map(m=>m.name);
+  for(const name of ['Windows','Window_Trim','Window_Pillar'])assert.ok(names.includes(name),`material ${name} ausente`);
+  const glass=gltf.materials.find(m=>m.name==='Windows');assert.equal(glass.alphaMode,'BLEND');assert.ok(glass.pbrMetallicRoughness.baseColorFactor[3]<1);assert.equal(glass.extras.targetSlotId,null);
+  assert.ok(gltf.nodes.find(n=>n.name==='Body').extras.windowRegions.length>=8);
+  await mkdir('test-results',{recursive:true});await writeFile('test-results/side-windows.glb',exported);
+  const state=await saved(),saving=page.waitForEvent('download');await button('Salvar projeto').click();await writeFile('test-results/side-windows.caebody',await readFile(await(await saving).path()));
+  const choosing=page.waitForEvent('filechooser');await button('Abrir').click();await(await choosing).setFiles('test-results/side-windows.caebody');await page.getByText('Projeto aberto. Parâmetros restaurados.',{exact:true}).waitFor();assert.deepEqual(await saved(),state);
+  await page.reload();await page.locator('canvas').waitFor();assert.deepEqual(await saved(),state);await ready();
+  await page.getByRole('tab',{name:'Micro',exact:true}).click();await page.getByRole('tab',{name:'Vidros e painéis',exact:true}).click();
+  await button('3D').click();await page.screenshot({path:'test-results/side-windows-3d.png'});await button('Lateral').click();await page.screenshot({path:'test-results/side-windows-side.png'});
+  await page.getByText('Geração e colunas',{exact:true}).click();
+  await page.getByRole('combobox',{name:'Faixa das janelas',exact:true}).selectOption('lateral');await ready();assert.equal((await saved()).sideWindows.band,'lateral');await button('Desfazer').click();await ready();
+  assert.deepEqual(errors,[]);console.log('Janelas: geração, colunas, duas faixas, materiais transparentes no GLB, undo/redo, arquivo e recuperação passaram.');
+}finally{await browser?.close();await new Promise(r=>server.httpServer.close(r));}

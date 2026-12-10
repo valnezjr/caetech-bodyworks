@@ -1,0 +1,166 @@
+import {chromium} from '@playwright/test';
+import {preview} from 'vite';
+import assert from 'node:assert/strict';
+import {mkdir} from 'node:fs/promises';
+const server=await preview({preview:{host:'127.0.0.1',port:5184,strictPort:true}});
+const browser=await chromium.launch({headless:true});
+try{
+ const page=await browser.newPage({viewport:{width:1480,height:1000}}),errors=[];
+ page.on('pageerror',error=>errors.push(error.message));page.on('dialog',dialog=>dialog.accept());
+ const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('bodyworks-recovery-v1')));
+ const drag=async(locator,dx,dy,modifier)=>{await locator.scrollIntoViewIfNeeded();const b=await locator.boundingBox();await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();if(modifier)await page.keyboard.down(modifier);await page.mouse.move(b.x+b.width/2+dx,b.y+b.height/2+dy,{steps:4});await page.mouse.up();if(modifier)await page.keyboard.up(modifier);};
+ await page.goto('http://127.0.0.1:5184?editor=sections');
+ await page.getByRole('tab',{name:'Meso',exact:true}).click();
+ await page.getByRole('tab',{name:'Linhas de design',exact:true}).click();
+ await page.getByRole('group',{name:'Alvo de edição',exact:true}).getByRole('button',{name:'Beltline',exact:true}).click();
+ assert.equal(await page.locator('.bezier-editor').count(),0);
+ const p2=page.getByTestId('canvas-point-0-2'),p3=page.getByTestId('canvas-point-0-3');
+ const guidedBefore=await saved(),box=await p2.boundingBox();
+ assert.equal(await page.getByRole('checkbox',{name:'Guiar arraste por um eixo'}).isChecked(),true);
+ await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();
+ await page.mouse.move(box.x+box.width/2,box.y+box.height/2-12,{steps:2});
+ await page.mouse.move(box.x+box.width/2+40,box.y+box.height/2-18,{steps:3});
+ assert.match(await page.locator('.canvas-authoring-title').textContent(),/Altura \(Y\)/);
+ await page.mouse.up();
+ const guidedAfter=await saved();assert.equal(guidedAfter.designBezier.shoulder.knots[2].u,guidedBefore.designBezier?.shoulder?.knots[2].u??.4);
+ assert.ok(guidedAfter.designBezier.shoulder.knots[2].value[0]>0);
+ await page.getByRole('button',{name:'Desfazer',exact:true}).click();
+ const before=await saved();await p2.click();await p3.click({modifiers:['Shift']});
+ assert.match(await page.locator('.canvas-authoring-title').textContent(),/2 ponto/);
+ await drag(p3,0,-20);let document=await saved();
+ assert.equal(document.designBezier.shoulder.knots[2].value[0],0);assert.ok(document.designBezier.shoulder.knots[3].value[0]>0);
+ await page.getByRole('button',{name:'Desfazer',exact:true}).click();
+ await p2.click();await p3.click({modifiers:['Shift']});
+ await drag(page.getByTestId('canvas-axis-1'),0,-20);document=await saved();
+ assert.ok(document.designBezier.shoulder.knots[2].value[0]>0);assert.ok(document.designBezier.shoulder.knots[3].value[0]>0);
+ await page.getByRole('button',{name:'Desfazer',exact:true}).click();document=await saved();assert.deepEqual(document.designBezier,before.designBezier);
+ await p2.dblclick();assert.equal(await page.getByRole('checkbox',{name:'Ativar edição Bézier',exact:true}).isChecked(),true);
+ let handle=page.getByTestId('canvas-handle-0-2-outgoing');
+ await drag(handle,25,-12,'Alt');document=await saved();assert.ok(document.designBezier.shoulder.knots[2].outgoingU!==undefined);
+ assert.equal(document.designBezier.shoulder.knots[2].incoming[0],0);
+ await handle.click({modifiers:['Control']});document=await saved();assert.equal(document.designBezier.shoulder.knots[2].outgoingU,document.designBezier.shoulder.knots[2].u);
+ const beforeCancel=JSON.stringify(document.designBezier);const b=await p2.boundingBox();
+ await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();await page.mouse.move(b.x+b.width/2,b.y+b.height/2-15,{steps:3});await page.keyboard.press('Escape');await page.mouse.up();
+ document=await saved();assert.equal(JSON.stringify(document.designBezier),beforeCancel);
+ await page.getByRole('slider',{name:'Densidade de pontos no canvas'}).fill('2');
+ assert.equal(await page.locator('[data-testid^="canvas-point-0-"]').count(),21);
+ await page.getByRole('tab',{name:'Macro',exact:true}).click();await page.getByRole('tab',{name:'Volumes',exact:true}).click();
+ await page.getByRole('button',{name:'Lateral',exact:true}).click();
+ await drag(page.getByTestId('canvas-point-0-1'),0,-15);document=await saved();assert.ok(document.layout.volumeBezier.cabin.knots[1].value[0]>0);
+ // O gizmo Y deve mover a mesma seleção do arraste direto.
+ const macroBefore=document.layout.volumeBezier.cabin.knots[1].value[0];
+ const axis=page.getByTestId('canvas-axis-1');const data=await axis.evaluate(el=>({x1:el.x1.baseVal.value,y1:el.y1.baseVal.value,x2:el.x2.baseVal.value,y2:el.y2.baseVal.value}));
+ const viewport=await page.getByTestId('viewport').boundingBox();
+ const gx=viewport.x+(data.x1+data.x2)/2,gy=viewport.y+(data.y1+data.y2)/2;
+ await page.mouse.move(gx,gy);await page.mouse.down();await page.mouse.move(gx,gy-12,{steps:3});await page.mouse.up();
+ document=await saved();assert.ok(document.layout.volumeBezier.cabin.knots[1].value[0]>macroBefore);
+ await page.getByRole('tab',{name:'Meso',exact:true}).click();await page.getByRole('tab',{name:'Transições',exact:true}).click();await drag(page.getByTestId('canvas-point-0-1'),0,-15);
+ document=await saved();assert.ok(document.transitionBezier.roof.knots[1].value[0]>0);
+ await page.getByRole('tab',{name:'Micro',exact:true}).click();await page.getByRole('tab',{name:'Refino do perfil',exact:true}).click();await page.getByRole('button',{name:'Frente',exact:true}).click();
+ await page.getByRole('slider',{name:'Densidade de pontos no canvas'}).fill('2');assert.equal(await page.locator('[data-testid^="canvas-point-"]').count(),25);
+ await drag(page.getByTestId('canvas-point-1-2'),10,-12);document=await saved();assert.ok(document.sections[3].profileBezier[1].knots[2].value[0]>0);
+ assert.deepEqual(errors,[]);await mkdir('test-results',{recursive:true});await page.screenshot({path:'test-results/canvas-profile.png'});
+ await page.getByRole('tab',{name:'Meso',exact:true}).click();await page.getByRole('tab',{name:'Linhas de design',exact:true}).click();await page.getByRole('button',{name:'Lateral',exact:true}).click();await page.screenshot({path:'test-results/canvas-design-lines.png'});
+ await page.getByRole('tab',{name:'Relevos e rebaixos',exact:false}).click();
+ await page.getByRole('button',{name:'+ Nova Character Line',exact:true}).click();
+ await drag(page.getByTestId('canvas-point-0-2'),0,-12);document=await saved();assert.ok(document.characterLines[0].bezier.knots[2].value[0]>0);
+ assert.deepEqual(errors,[]);
+ await page.getByRole('tab',{name:'Macro',exact:true}).click();await page.getByRole('tab',{name:'Volumes',exact:true}).click();
+ await page.getByRole('button',{name:'Lateral',exact:true}).click();
+ const documentBeforeSelection=await saved();
+ const volumes=page.getByRole('group',{name:'Volume selecionado',exact:true});
+ for(const name of ['Frontal','Cabine','Traseiro']){
+   const button=volumes.getByRole('button',{name:`Volume ${name}`,exact:true});await button.click();
+   assert.equal(await button.getAttribute('aria-pressed'),'true');
+   assert.match(await page.locator('.editing-target').textContent(),new RegExp(name));
+ }
+ await page.getByRole('group',{name:'Alvo de edição',exact:true}).getByRole('button',{name:'Largura',exact:true}).click();
+ assert.equal(await page.getByRole('button',{name:'Lateral',exact:true}).getAttribute('aria-pressed'),'true');
+ assert.equal(await page.getByRole('button',{name:'Manter câmera',exact:true}).getAttribute('aria-pressed'),'true');
+ await page.getByRole('button',{name:'Manter câmera',exact:true}).click();
+ await page.getByRole('group',{name:'Alvo de edição',exact:true}).getByRole('button',{name:'Largura',exact:true}).click();
+ assert.equal(await page.getByRole('button',{name:'Superior',exact:true}).getAttribute('aria-pressed'),'true');
+ assert.deepEqual(await saved(),documentBeforeSelection,'navegação não deve modificar a autoria');
+ await page.getByRole('group',{name:'Alvo de edição',exact:true}).getByRole('button',{name:'Altura',exact:true}).click();
+ await page.screenshot({path:'test-results/floating-macro.png'});
+ await page.setViewportSize({width:1024,height:768});
+ for(const button of await volumes.getByRole('button').all()){
+   const bounds=await button.boundingBox();assert.ok(bounds&&bounds.x>=0&&bounds.x+bounds.width<=1024);
+ }
+ await page.screenshot({path:'test-results/floating-macro-compact.png'});
+ await page.setViewportSize({width:1480,height:1000});
+ await page.getByRole('tab',{name:'Micro',exact:true}).click();
+ await page.getByRole('tab',{name:'Tratamento de linhas',exact:true}).click();
+ await page.getByRole('button',{name:'Superior',exact:true}).click();
+ const targets=page.getByRole('group',{name:'Alvo de edição',exact:true});
+ await targets.getByRole('button',{name:'Greenhouse',exact:true}).click();
+ assert.equal(await page.getByRole('button',{name:'Superior',exact:true}).getAttribute('aria-pressed'),'true');
+ await targets.getByRole('button',{name:'Beltline',exact:true}).click();
+ assert.equal(await page.getByRole('button',{name:'Superior',exact:true}).getAttribute('aria-pressed'),'true');
+ await page.screenshot({path:'test-results/loop-before-drag.png'});
+ await page.getByRole('button',{name:'Plano XZ',exact:true}).click();
+ const cap=page.getByTestId('canvas-point-3-8'),beforeLoop=await saved();
+ // Na vista superior, X agora é horizontal; o centro do fechamento mantém Z=0.
+ await drag(cap,15,0);
+ assert.notDeepEqual((await saved()).endBezier.front.shoulder,beforeLoop.endBezier.front.shoulder);
+ await page.getByRole('button',{name:'Desfazer',exact:true}).click();
+ assert.deepEqual((await saved()).endBezier.front.shoulder,beforeLoop.endBezier.front.shoulder);
+ await page.getByRole('slider',{name:'Densidade de pontos no canvas'}).fill('0');
+ await page.getByTestId('canvas-point-3-1').dblclick();
+ const beforeHandle=await saved();
+ const hbox=await page.getByTestId('canvas-handle-depth-3-1-outgoing').boundingBox();assert.equal(await page.evaluate(b=>document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)?.getAttribute('data-testid'),hbox),'canvas-handle-depth-3-1-outgoing','painel ou controle bloqueando a alça');
+ await drag(page.getByTestId('canvas-handle-depth-3-1-outgoing'),10,-8,'Alt');
+ const afterHandle=await saved();
+ assert.notDeepEqual(afterHandle.endBezier.front.shoulder.knots[1].outgoing,beforeHandle.endBezier.front.shoulder.knots[1].outgoing);
+ assert.deepEqual(afterHandle.endBezier.front.shoulder.knots[1].outgoing,afterHandle.endBezier.front.shoulder.knots[3].incoming);
+
+ await page.getByRole('button',{name:'Novo',exact:true}).click();
+ await page.getByRole('button',{name:'3D',exact:true}).click();
+ await page.screenshot({path:'test-results/curved-ends-3d.png'});
+ await targets.getByRole('button',{name:'Greenhouse',exact:true}).click();
+ const greenhouseTip=await page.getByTestId('canvas-point-3-2').boundingBox();
+ await targets.getByRole('button',{name:'Silhouette',exact:true}).click();
+ const silhouetteTip=await page.getByTestId('canvas-point-0-0').boundingBox();
+ assert.ok(Math.hypot(greenhouseTip.x+greenhouseTip.width/2-silhouetteTip.x-silhouetteTip.width/2,greenhouseTip.y+greenhouseTip.height/2-silhouetteTip.y-silhouetteTip.height/2)<1,'junção deve coincidir na viewport');
+ await page.screenshot({path:'test-results/shared-silhouette-3d.png'});
+ // Regressão visual: alinhar as duas alças deve produzir o segmento reto desenhado.
+ await targets.getByRole('button',{name:'Beltline',exact:true}).click();
+ await page.getByRole('button',{name:'Lateral',exact:true}).click();
+ await page.getByRole('checkbox',{name:'Ativar edição Bézier',exact:true}).check();
+ await page.getByRole('combobox',{name:'Alças no canvas',exact:true}).selectOption('line');
+ await page.getByRole('checkbox',{name:'Alças independentes',exact:true}).check();
+ const centerOf=async(locator)=>{const b=await locator.boundingBox();return {x:b.x+b.width/2,y:b.y+b.height/2};};
+ const anchorA=await centerOf(page.getByTestId('canvas-point-0-2')),anchorB=await centerOf(page.getByTestId('canvas-point-0-3'));
+ for(const [knot,side,fraction] of [[2,'outgoing',1/3],[3,'incoming',2/3]]){
+   const handle=page.getByTestId(`canvas-handle-0-${knot}-${side}`),h=await handle.evaluate(el=>({x:Number(el.dataset.worldX),y:Number(el.dataset.worldY)})),bounds=await page.getByTestId('viewport').boundingBox();h.x+=bounds.x;h.y+=bounds.y;
+   await drag(handle,anchorA.x+(anchorB.x-anchorA.x)*fraction-h.x,anchorA.y+(anchorB.y-anchorA.y)*fraction-h.y,'Alt');
+ }
+ assert.equal((await saved()).designBezier.shoulder.basis,'physical');
+ await page.screenshot({path:'test-results/straight-design-line.png'});
+ const line=await page.locator('.canvas-authoring-svg polyline[stroke="#ffc66e"]').first().getAttribute('points');
+ const viewportBounds=await page.getByTestId('viewport').boundingBox();
+ const dx=anchorB.x-anchorA.x,dy=anchorB.y-anchorA.y,length=Math.hypot(dx,dy);let straightSamples=0;
+ for(const value of line.split(' ')){const [localX,localY]=value.split(',').map(Number),x=localX+viewportBounds.x,y=localY+viewportBounds.y;if(x<=anchorA.x+1||x>=anchorB.x-1)continue;assert.ok(Math.abs(dx*(y-anchorA.y)-dy*(x-anchorA.x))/length<.1,'curvatura residual visível');straightSamples++;}
+ assert.ok(straightSamples>5);
+ await page.screenshot({path:'test-results/straight-design-line.png'});
+
+
+ await page.getByRole('button',{name:'Frente',exact:true}).click();
+ await page.screenshot({path:'test-results/curved-ends-front.png'});
+ assert.deepEqual(errors,[]);
+ await page.reload();assert.equal(await page.getByRole('alert').count(),0);
+ await page.getByRole('button',{name:'Novo',exact:true}).click();
+ await page.getByRole('tab',{name:'Macro',exact:true}).click();
+ await page.getByRole('tab',{name:'Silhueta e cabine',exact:true}).click();
+ await page.getByRole('group',{name:'Alvo de edição',exact:true}).getByRole('button',{name:'Silhouette',exact:true}).click();
+ await page.getByRole('button',{name:'Lateral',exact:true}).click();
+ const silhouetteBefore=await saved();
+ await drag(page.getByTestId('canvas-point-0-2'),0,25);
+ const silhouetteAfter=await saved();assert.equal(silhouetteAfter.designBezier['roof-center'].basis,'physical');
+ assert.ok(silhouetteAfter.designBezier['roof-center'].knots[2].value[0]<0);
+ await page.screenshot({path:'test-results/silhouette-profile.png'});
+ await page.getByRole('button',{name:'Desfazer',exact:true}).click();assert.deepEqual(await saved(),silhouetteBefore);
+ await page.getByRole('button',{name:'Refazer',exact:true}).click();assert.deepEqual(await saved(),silhouetteAfter);
+ assert.deepEqual(errors,[]);
+ console.log('Canvas: Macro/Meso/Micro, seleção múltipla, Bézier livre, retração, densidade, undo, cancelamento e perfil da silhueta passaram.');
+}finally{await browser.close();await server.close();}

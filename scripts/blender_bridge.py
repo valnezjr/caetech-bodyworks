@@ -11,12 +11,16 @@ bpy.ops.object.select_all(action='SELECT')
 bpy.ops.object.delete(use_global=False)
 bpy.ops.import_scene.gltf(filepath=str(folder / 'Body.glb'))
 objects = [obj for obj in bpy.context.scene.objects if obj.type == 'MESH']
-if len(objects) != 1:
-    raise RuntimeError('A entrada deve conter uma única carroceria.')
-body = objects[0]
-body.matrix_world = Matrix.Rotation(math.pi / 2, 4, 'Z') @ body.matrix_world
-bpy.context.view_layer.objects.active = body
-body.select_set(True)
+if not objects:
+    raise RuntimeError('A entrada não contém carroceria.')
+# Cada peça mantém seu objeto; desfazer parentesco preservando a matriz mundial.
+world = {obj.name: obj.matrix_world.copy() for obj in objects}
+bpy.ops.object.select_all(action='DESELECT')
+for obj in objects:
+    obj.parent = None
+    obj.matrix_world = Matrix.Rotation(math.pi / 2, 4, 'Z') @ world[obj.name]
+    obj.select_set(True)
+bpy.context.view_layer.objects.active = objects[0]
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 bpy.context.scene.unit_settings.system = 'METRIC'
 bpy.context.scene.unit_settings.scale_length = 1.0
@@ -41,7 +45,27 @@ def inspect(obj):
                        for loop in mesh.loops] for layer in mesh.uv_layers],
     }
 
-before = inspect(body)
+def inspect_objects(objects):
+    records = {obj.name: inspect(obj) for obj in objects}
+    points = [point for record in records.values() for point in record['transformedVertices']]
+    channels = max(record['uvChannels'] for record in records.values())
+    samples = [[sample for record in records.values() if channel < len(record['uvSamples'])
+                for sample in record['uvSamples'][channel]] for channel in range(channels)]
+    lo = [min(record['boundsMin'][i] for record in records.values()) for i in range(3)]
+    hi = [max(record['boundsMax'][i] for record in records.values()) for i in range(3)]
+    materials = sorted({name for record in records.values() for name in record['materials']})
+    for record in records.values():
+        record.pop('transformedVertices')
+        record.pop('uvSamples')
+    return {'vertices': sum(record['vertices'] for record in records.values()),
+            'triangles': sum(record['triangles'] for record in records.values()),
+            'boundsMin': lo, 'boundsMax': hi, 'dimensionsMeters': [hi[i]-lo[i] for i in range(3)],
+            'uvChannels': channels, 'materials': materials,
+            'materialTriangles': {name: sum(record['materialTriangles'].get(name, 0) for record in records.values()) for name in materials},
+            'origin': [max(abs(record['origin'][i]) for record in records.values()) for i in range(3)],
+            'objects': records, 'transformedVertices': points, 'uvSamples': samples}
+
+before = inspect_objects(objects)
 original_points = before.pop('transformedVertices')
 original_uv = before.pop('uvSamples')
 bpy.ops.export_scene.fbx(
@@ -61,9 +85,9 @@ for material in list(bpy.data.materials):
         bpy.data.materials.remove(material)
 bpy.ops.import_scene.fbx(filepath=str(folder / 'Body.fbx'))
 roundtrip_objects = [obj for obj in bpy.context.scene.objects if obj.type == 'MESH']
-if len(roundtrip_objects) != 1:
-    raise RuntimeError('FBX reimportado não preservou uma única carroceria.')
-after = inspect(roundtrip_objects[0])
+if len(roundtrip_objects) != len(objects):
+    raise RuntimeError('FBX reimportado não preservou as peças separadas.')
+after = inspect_objects(roundtrip_objects)
 roundtrip_points = after.pop('transformedVertices')
 roundtrip_uv = after.pop('uvSamples')
 # FBX pode dividir vértices em costuras; comparar posições geométricas em ambos os sentidos.
@@ -85,7 +109,12 @@ def uv_error(samples, reference):
 maximum_uv_error = max((max(uv_error(a, b), uv_error(b, a))
                         for a, b in zip(original_uv, roundtrip_uv)), default=0.0)
 passed = (
-    before['triangles'] == after['triangles']
+    before['objects'].keys() == after['objects'].keys()
+    and all(before['objects'][name]['triangles'] == after['objects'][name]['triangles']
+            and before['objects'][name]['materials'] == after['objects'][name]['materials']
+            and before['objects'][name]['uvChannels'] == after['objects'][name]['uvChannels']
+            for name in before['objects'])
+    and before['triangles'] == after['triangles']
     and before['uvChannels'] == after['uvChannels']
     and before['materials'] == after['materials']
     and before['materialTriangles'] == after['materialTriangles']

@@ -1,4 +1,4 @@
-import { chromium } from '@playwright/test';
+import { chromium,expect } from '@playwright/test';
 import { preview } from 'vite';
 import { mkdir, readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
@@ -10,7 +10,7 @@ try {
   const page=await browser.newPage({viewport:{width:1480,height:940},acceptDownloads:true});
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   page.on('dialog',dialog=>dialog.accept());
-  await page.goto('http://127.0.0.1:5183');
+  await page.goto('http://127.0.0.1:5183?editor=sections');
   await page.getByRole('heading',{name:'Seção 04'}).waitFor();
   await page.locator('canvas').waitFor();
   assert.equal(await page.getByRole('alert').count(),0);
@@ -21,6 +21,7 @@ try {
   await bundleDialog.getByRole('button',{name:'Fechar',exact:true}).click();
   await bundleDialog.waitFor({state:'hidden'});
   assert.equal(await page.locator('.section-row').count(),7);
+  await page.getByRole('button',{name:'Arcos de roda',exact:false}).click();
   await page.locator('.arch-settings summary').click();
   assert.equal(await page.getByRole('checkbox',{name:'Recortar arcos de roda'}).isChecked(),true);
   const radius=page.getByRole('spinbutton',{name:'Raio dos arcos: valor',exact:true});
@@ -35,14 +36,15 @@ try {
   assert.equal(await page.getByRole('alert').count(),0);
   await page.locator('.arch-settings summary').click();
   await page.getByRole('button',{name:'Lateral',exact:true}).click();
+  await page.getByRole('tab',{name:'Macro',exact:true}).click();await page.getByRole('tab',{name:'Seções',exact:true}).click();
   const width=page.getByRole('spinbutton',{name:'Largura: valor',exact:true});
   await width.fill('2050');await width.press('Enter');
-  assert.equal(await width.inputValue(),'2050');
+  await expect(width).toHaveValue('2050');
   await page.getByRole('button',{name:'Desfazer',exact:true}).click();
-  assert.equal(await width.inputValue(),'1840');
+  await expect(width).toHaveValue('1840');
   await page.getByRole('button',{name:'Refazer',exact:true}).click();
-  assert.equal(await width.inputValue(),'2050');
-  await page.getByRole('button',{name:'+ Inserir após',exact:true}).click();
+  await expect(width).toHaveValue('2050');
+  await page.getByRole('button',{name:'+ Inserir',exact:true}).click();
   assert.equal(await page.locator('.section-row').count(),8);
   await page.getByRole('button',{name:'Excluir',exact:true}).click();
   assert.equal(await page.locator('.section-row').count(),7);
@@ -52,10 +54,10 @@ try {
   await projectDownload.saveAs('test-results/Estudo 01.caebody');
   const saved=JSON.parse(await readFile('test-results/Estudo 01.caebody','utf8'));
   assert.equal(saved.sections[3].width,2050);
-  assert.equal(saved.version,2);assert.equal(saved.wheelArches.enabled,true);
+  assert.equal(saved.version,3);assert.equal(saved.wheelArches.enabled,true);
   await page.reload();
   await page.getByRole('heading',{name:'Seção 04'}).waitFor();
-  assert.equal(await width.inputValue(),'2050');
+  await expect(width).toHaveValue('2050');
   const chooser=page.waitForEvent('filechooser');
   await page.getByRole('button',{name:'Abrir',exact:true}).click();
   await (await chooser).setFiles('test-results/Estudo 01.caebody');

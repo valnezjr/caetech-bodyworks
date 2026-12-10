@@ -3,6 +3,7 @@ import type { Project } from './project.ts';
 export interface History { past: Project[]; present: Project; future: Project[]; baseline: Project | null }
 export function history(project: Project): History { return { past: [], present: project, future: [], baseline: null }; }
 export function begin(h: History): History { return h.baseline ? h : { ...h, baseline: h.present }; }
+export function cancel(h: History): History { return h.baseline ? {...h,present:h.baseline,baseline:null} : h; }
 export function commit(h: History): History {
   if (!h.baseline) return h;
   if (JSON.stringify(h.baseline) === JSON.stringify(h.present)) return { ...h, baseline: null };

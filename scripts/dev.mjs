@@ -5,7 +5,7 @@ import electron from 'electron';
 const server = await createServer();
 await server.listen();
 server.printUrls();
-const child = spawn(electron, ['.'], { stdio: 'inherit', env: { ...process.env, BODYWORKS_DEV: '1' } });
+const child = spawn(electron, ['.',...process.argv.slice(2)], { stdio: 'inherit', env: { ...process.env, BODYWORKS_DEV: '1' } });
 let closing = false;
 async function close(code = 0) {
   if (closing) return;

@@ -1,0 +1,3939 @@
+{
+  "format": "caetech-bodyworks",
+  "version": 3,
+  "units": "mm",
+  "axes": "X-longitudinal_Y-up_Z-lateral",
+  "sideWindows": {
+    "enabled": true,
+    "band": "greenhouse",
+    "followCabin": true,
+    "start": 0.28,
+    "end": 0.94,
+    "count": 2,
+    "pillarA": 120,
+    "pillarB": 80,
+    "pillarC": 150,
+    "aRake": 180,
+    "cRake": 140,
+    "bPosition": 0.5,
+    "topInset": 0.15,
+    "bottomInset": 0.16,
+    "trimWidth": 12,
+    "glassColor": "#405e70",
+    "opacity": 0.48,
+    "roughness": 0.12,
+    "trimColor": "#141b21",
+    "pillarFinish": "paint",
+    "recess": 1,
+    "contours": {
+      "0": {
+        "density": 0,
+        "knots": [
+          {
+            "u": 0,
+            "value": [
+              0.010721063129587163,
+              0.8029060195438841
+            ],
+            "incoming": [
+              0.044408276636781804,
+              0.4551030908939411
+            ],
+            "outgoing": [
+              0.19812688628187705,
+              0.8449170435326686
+            ]
+          },
+          {
+            "u": 0.25,
+            "value": [
+              0.48437988128709786,
+              0.8399999999999999
+            ],
+            "incoming": [
+              0.2919719228738348,
+              0.8797031368027196
+            ],
+            "outgoing": [
+              0.48436556348055515,
+              0.6366715893655118
+            ]
+          },
+          {
+            "u": 0.5,
+            "value": [
+              0.48437988128709786,
+              0.1499999999999999
+            ],
+            "incoming": [
+              0.48435373925427516,
+              0.4308701035463129
+            ],
+            "outgoing": [
+              0.3619322513805833,
+              0.1499992952596899
+            ]
+          },
+          {
+            "u": 0.75,
+            "value": [
+              0.14035930775289898,
+              0.2381738258548446
+            ],
+            "incoming": [
+              0.19622886391802577,
+              0.09908765165212524
+            ],
+            "outgoing": [
+              0.031189165459654652,
+              0.5274537642363718
+            ]
+          },
+          {
+            "u": 1,
+            "value": [
+              0.010721063129587163,
+              0.8029060195438841
+            ],
+            "incoming": [
+              0.044408276636781804,
+              0.4551030908939411
+            ],
+            "outgoing": [
+              0.19812688628187705,
+              0.8449170435326686
+            ]
+          }
+        ]
+      },
+      "1": {
+        "density": 0,
+        "knots": [
+          {
+            "u": 0,
+            "value": [
+              0.5156201187129021,
+              0.8399999999999999
+            ],
+            "incoming": [
+              0.515636302569908,
+              0.6366311433148575
+            ],
+            "outgoing": [
+              0.657554930750807,
+              0.8399999999999999
+            ]
+          },
+          {
+            "u": 0.25,
+            "value": [
+              0.8935488227380262,
+              0.7787530891893011
+            ],
+            "incoming": [
+              0.7341448731236371,
+              0.8979154056081429
+            ],
+            "outgoing": [
+              0.8753253509063069,
+              0.548753089189301
+            ]
+          },
+          {
+            "u": 0.5,
+            "value": [
+              0.8500332714216701,
+              0.2692971389402302
+            ],
+            "incoming": [
+              0.8749503559286337,
+              0.4621788225822338
+            ],
+            "outgoing": [
+              0.7267432290781823,
+              0.11527640539843945
+            ]
+          },
+          {
+            "u": 0.75,
+            "value": [
+              0.5156201187129021,
+              0.1499999999999999
+            ],
+            "incoming": [
+              0.6393695937073777,
+              0.14999242283950034
+            ],
+            "outgoing": [
+              0.515649653379846,
+              0.4307774103994382
+            ]
+          },
+          {
+            "u": 1,
+            "value": [
+              0.5156201187129021,
+              0.8399999999999999
+            ],
+            "incoming": [
+              0.515636302569908,
+              0.6366311433148575
+            ],
+            "outgoing": [
+              0.6575576609279707,
+              0.840000358795499
+            ]
+          }
+        ]
+      }
+    },
+    "materials": [
+      {
+        "regionId": "side-window-trim",
+        "semanticSlotId": "Window_Trim",
+        "previewMaterial": "plastic",
+        "targetSlotId": null
+      },
+      {
+        "regionId": "side-window-pillars",
+        "semanticSlotId": "Window_Pillar",
+        "previewMaterial": "paint",
+        "targetSlotId": null
+      },
+      {
+        "regionId": "side-window-glass",
+        "semanticSlotId": "Windows",
+        "previewMaterial": "glass",
+        "targetSlotId": null
+      }
+    ]
+  },
+  "refinement": {
+    "version": 1
+  },
+  "name": "Regressão da moldura com ilha numérica",
+  "length": 3880,
+  "floor": 210,
+  "wheelArches": {
+    "enabled": true,
+    "radius": 350,
+    "depth": 220,
+    "axles": {
+      "front": {
+        "enabled": true,
+        "shape": "circular",
+        "width": 802,
+        "height": 442,
+        "centerHeight": 330,
+        "offset": 0,
+        "depth": 220,
+        "points": [
+          {
+            "u": 0,
+            "height": 0,
+            "smooth": true
+          },
+          {
+            "u": 0.125,
+            "height": 0.66144,
+            "smooth": true
+          },
+          {
+            "u": 0.25,
+            "height": 0.86603,
+            "smooth": true
+          },
+          {
+            "u": 0.375,
+            "height": 0.96825,
+            "smooth": true
+          },
+          {
+            "u": 0.5,
+            "height": 1,
+            "smooth": true
+          },
+          {
+            "u": 0.625,
+            "height": 0.96825,
+            "smooth": true
+          },
+          {
+            "u": 0.75,
+            "height": 0.86603,
+            "smooth": true
+          },
+          {
+            "u": 0.875,
+            "height": 0.66144,
+            "smooth": true
+          },
+          {
+            "u": 1,
+            "height": 0,
+            "smooth": true
+          }
+        ],
+        "fender": {
+          "followBody": true,
+          "contourBezier": {
+            "density": 0,
+            "knots": [
+              {
+                "u": 0,
+                "value": [
+                  0,
+                  0
+                ],
+                "incoming": [
+                  0,
+                  0
+                ],
+                "outgoing": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "u": 0.25,
+                "value": [
+                  0,
+                  0
+                ],
+                "incoming": [
+                  0,
+                  0
+                ],
+                "outgoing": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "u": 0.5,
+                "value": [
+                  0,
+                  0
+                ],
+                "incoming": [
+                  0,
+                  0
+                ],
+                "outgoing": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "u": 0.75,
+                "value": [
+                  0,
+                  0
+                ],
+                "incoming": [
+                  0,
+                  0
+                ],
+                "outgoing": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "u": 1,
+                "value": [
+                  0,
+                  0
+                ],
+                "incoming": [
+                  0,
+                  0
+                ],
+                "outgoing": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "preserveRim": true,
+          "enabled": false,
+          "style": "organic",
+          "profile": "soft",
+          "integration": "overlaid",
+          "projection": 45,
+          "width": 902,
+          "height": 502,
+          "influence": 80,
+          "softness": 0.9,
+          "sections": [
+            {
+              "u": 0,
+              "projection": 1,
+              "influence": 1
+            },
+            {
+              "u": 0.16666666666666666,
+              "projection": 1,
+              "influence": 1
+            },
+            {
+              "u": 0.3333333333333333,
+              "projection": 1,
+              "influence": 1
+            },
+            {
+              "u": 0.5,
+              "projection": 1,
+              "influence": 1
+            },
+            {
+              "u": 0.6666666666666666,
+              "projection": 1,
+              "influence": 1
+            },
+            {
+              "u": 0.8333333333333334,
+              "projection": 1,
+              "influence": 1
+            },
+            {
+              "u": 1,
+              "projection": 1,
+              "influence": 1
+            }
+          ]
+        },
+        "lip": {
+          "style": "sharp",
+          "width": 20,
+          "projection": 0
+        }
+      },
+      "rear": {
+        "enabled": true,
+        "shape": "circular",
+        "width": 802,
+        "height": 442,
+        "centerHeight": 330,
+        "offset": 0,
+        "depth": 220,
+        "points": [
+          {
+            "u": 0,
+            "height": 0,
+            "smooth": true
+          },
+          {
+            "u": 0.125,
+            "height": 0.66144,
+            "smooth": true
+          },
+          {
+            "u": 0.25,
+            "height": 0.86603,
+            "smooth": true
+          },
+          {
+            "u": 0.375,
+            "height": 0.96825,
+            "smooth": true
+          },
+          {
+            "u": 0.5,
+            "height": 1,
+            "smooth": true
+          },
+          {
+            "u": 0.625,
+            "height": 0.96825,
+            "smooth": true
+          },
+          {
+            "u": 0.75,
+            "height": 0.86603,
+            "smooth": true
+          },
+          {
+            "u": 0.875,
+            "height": 0.66144,
+            "smooth": true
+          },
+          {
+            "u": 1,
+            "height": 0,
+            "smooth": true
+          }
+        ],
+        "fender": {
+          "construction": "separate",
+          "preserveRim": true,
+          "enabled": false,
+          "style": "organic",
+          "profile": "soft",
+          "integration": "integrated",
+          "projection": 8,
+          "width": 860,
+          "height": 440,
+          "influence": 93,
+          "softness": 0.9,
+          "sections": [
+            {
+              "u": 0,
+              "projection": 1,
+              "influence": 1
+            },
+            {
+              "u": 0.16666666666666666,
+              "projection": 1,
+              "influence": 1
+            },
+            {
+              "u": 0.3333333333333333,
+              "projection": 1,
+              "influence": 1
+            },
+            {
+              "u": 0.5,
+              "projection": 1,
+              "influence": 1
+            },
+            {
+              "u": 0.6666666666666666,
+              "projection": 1,
+              "influence": 1
+            },
+            {
+              "u": 0.8333333333333334,
+              "projection": 1,
+              "influence": 1
+            },
+            {
+              "u": 1,
+              "projection": 1,
+              "influence": 1
+            }
+          ]
+        },
+        "lip": {
+          "style": "sharp",
+          "width": 20,
+          "projection": 0
+        }
+      }
+    }
+  },
+  "wheelbase": 2620,
+  "sections": [
+    {
+      "id": "hatch-section-1",
+      "name": "Frente",
+      "t": 0,
+      "width": 1560,
+      "roof": 718,
+      "shoulder": 590,
+      "roofRatio": 0.78,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ]
+    },
+    {
+      "id": "hatch-section-2",
+      "name": "Capô",
+      "t": 0.12,
+      "width": 1893,
+      "roof": 852,
+      "shoulder": 700,
+      "roofRatio": 0.76,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ],
+      "profileBezier": [
+        {
+          "density": 0,
+          "knots": [
+            {
+              "u": 0,
+              "value": [
+                25.16027501851603,
+                0
+              ],
+              "incoming": [
+                25.16027501851603,
+                0
+              ],
+              "outgoing": [
+                22.67387785462901,
+                0
+              ],
+              "outgoingU": 0.3333333333333333
+            },
+            {
+              "u": 1,
+              "value": [
+                15.214686372115205,
+                0
+              ],
+              "incoming": [
+                17.7010835430288,
+                0
+              ],
+              "outgoing": [
+                15.214686372115205,
+                0
+              ],
+              "incomingU": 0.6666666666666667
+            }
+          ]
+        },
+        {
+          "density": 0,
+          "knots": [
+            {
+              "u": 0,
+              "value": [
+                15.214686372115205,
+                0
+              ],
+              "incoming": [
+                15.214686372115205,
+                0
+              ],
+              "outgoing": [
+                11.411014743028801,
+                0
+              ],
+              "outgoingU": 0.3333333333333333
+            },
+            {
+              "u": 1,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                3.803671575,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ],
+              "incomingU": 0.6666666666666667
+            }
+          ]
+        },
+        {
+          "density": 0,
+          "knots": [
+            {
+              "u": 0,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ],
+              "outgoingU": 0.3333333333333333
+            },
+            {
+              "u": 1,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ],
+              "incomingU": 0.6666666666666667
+            }
+          ]
+        },
+        {
+          "density": 0,
+          "knots": [
+            {
+              "u": 0,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ],
+              "outgoingU": 0.3333333333333333
+            },
+            {
+              "u": 1,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ],
+              "incomingU": 0.6666666666666667
+            }
+          ]
+        },
+        {
+          "density": 0,
+          "knots": [
+            {
+              "u": 0,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ],
+              "outgoingU": 0.3333333333333333
+            },
+            {
+              "u": 1,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ],
+              "incomingU": 0.6666666666666667
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hatch-section-3",
+      "name": "Base do para-brisa",
+      "t": 0.3,
+      "width": 1810,
+      "roof": 950,
+      "shoulder": 840,
+      "roofRatio": 0.74,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ],
+      "profileBezier": [
+        {
+          "density": 0,
+          "knots": [
+            {
+              "u": 0,
+              "value": [
+                45.25771769822651,
+                0
+              ],
+              "incoming": [
+                45.25771769822651,
+                0
+              ],
+              "outgoing": [
+                45.257675024556626,
+                -0.0012629249999999998
+              ],
+              "axial": {
+                "value": 0,
+                "incoming": 0,
+                "outgoing": 2.24e-05
+              },
+              "outgoingU": 0.3333333333333333
+            },
+            {
+              "u": 1,
+              "value": [
+                45.25771769822651,
+                0
+              ],
+              "incoming": [
+                44.73635092342123,
+                -145.00758546407764
+              ],
+              "outgoing": [
+                45.25771769822651,
+                0
+              ],
+              "axial": {
+                "value": 0,
+                "incoming": 1.682215725,
+                "outgoing": 0
+              },
+              "incomingU": 0.6666666666666667
+            }
+          ],
+          "basis": "physical"
+        },
+        {
+          "density": 0,
+          "knots": [
+            {
+              "u": 0,
+              "value": [
+                45.25771769822651,
+                0
+              ],
+              "incoming": [
+                45.25771769822651,
+                0
+              ],
+              "outgoing": [
+                -5.617923310609811,
+                6.943397451743465
+              ],
+              "axial": {
+                "value": 0,
+                "incoming": 0,
+                "outgoing": -0.3598601049013439
+              },
+              "outgoingU": 0.3333333333333333
+            },
+            {
+              "u": 1,
+              "value": [
+                85.16713743212767,
+                0
+              ],
+              "incoming": [
+                75.18921983303191,
+                -7.92e-05
+              ],
+              "outgoing": [
+                85.16713743212767,
+                0
+              ],
+              "axial": {
+                "value": 0,
+                "incoming": 0,
+                "outgoing": 0
+              },
+              "incomingU": 0.6666666666666667
+            }
+          ],
+          "basis": "physical"
+        },
+        {
+          "density": 0,
+          "knots": [
+            {
+              "u": 0,
+              "value": [
+                85.16713743212767,
+                0
+              ],
+              "incoming": [
+                85.16713743212767,
+                0
+              ],
+              "outgoing": [
+                82.07157968303191,
+                0
+              ],
+              "axial": {
+                "value": 0,
+                "incoming": 0,
+                "outgoing": 0
+              },
+              "outgoingU": 0.3333333333333333
+            },
+            {
+              "u": 1,
+              "value": [
+                72.78490652206904,
+                0
+              ],
+              "incoming": [
+                90.00907788826875,
+                -3.924614904930934
+              ],
+              "outgoing": [
+                72.78490652206904,
+                0
+              ],
+              "axial": {
+                "value": 0,
+                "incoming": 0,
+                "outgoing": 0
+              },
+              "incomingU": 0.6666666666666667
+            }
+          ],
+          "basis": "physical"
+        },
+        {
+          "density": 0,
+          "knots": [
+            {
+              "u": 0,
+              "value": [
+                72.78490652206904,
+                0
+              ],
+              "incoming": [
+                72.78490652206904,
+                0
+              ],
+              "outgoing": [
+                44.31395002269731,
+                0
+              ],
+              "axial": {
+                "value": 0,
+                "incoming": 0,
+                "outgoing": 1.2843412322275185
+              },
+              "outgoingU": 0.3333333333333333
+            },
+            {
+              "u": 1,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                18.196226625,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ],
+              "axial": {
+                "value": 0,
+                "incoming": 0,
+                "outgoing": 0
+              },
+              "incomingU": 0.6666666666666667
+            }
+          ],
+          "basis": "physical"
+        },
+        {
+          "density": 0,
+          "knots": [
+            {
+              "u": 0,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ],
+              "outgoingU": 0.3333333333333333
+            },
+            {
+              "u": 1,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ],
+              "incomingU": 0.6666666666666667
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hatch-section-4",
+      "name": "Cabine dianteira",
+      "t": 0.44,
+      "width": 1751,
+      "roof": 1470,
+      "shoulder": 960,
+      "roofRatio": 0.73,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ],
+      "profileBezier": [
+        {
+          "density": 0,
+          "knots": [
+            {
+              "u": 0,
+              "value": [
+                21.25306267867977,
+                0
+              ],
+              "incoming": [
+                21.25306267867977,
+                0
+              ],
+              "outgoing": [
+                21.25306267867977,
+                0
+              ]
+            },
+            {
+              "u": 1,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "density": 0,
+          "knots": [
+            {
+              "u": 0,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                -23.99341247544362,
+                -53.984999153071044
+              ],
+              "axial": {
+                "value": 0,
+                "incoming": 0,
+                "outgoing": 0
+              }
+            },
+            {
+              "u": 1,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ]
+            }
+          ],
+          "basis": "physical"
+        },
+        {
+          "density": 0,
+          "knots": [
+            {
+              "u": 0,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ]
+            },
+            {
+              "u": 1,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "density": 0,
+          "knots": [
+            {
+              "u": 0,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ]
+            },
+            {
+              "u": 1,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "density": 0,
+          "knots": [
+            {
+              "u": 0,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ]
+            },
+            {
+              "u": 1,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hatch-section-5",
+      "name": "Cabine traseira",
+      "t": 0.64,
+      "width": 1751,
+      "roof": 1500,
+      "shoulder": 1000,
+      "roofRatio": 0.72,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ],
+      "profileBezier": [
+        {
+          "density": 0,
+          "knots": [
+            {
+              "u": 0,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ]
+            },
+            {
+              "u": 1,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "density": 0,
+          "knots": [
+            {
+              "u": 0,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                -45.12203587512454,
+                -50.76300427958108
+              ],
+              "axial": {
+                "value": 0,
+                "incoming": 0,
+                "outgoing": 0
+              }
+            },
+            {
+              "u": 1,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                -14.324163458503335,
+                0.4721757391976098
+              ],
+              "outgoing": [
+                0,
+                0
+              ],
+              "axial": {
+                "value": 0,
+                "incoming": 0,
+                "outgoing": 0
+              }
+            }
+          ],
+          "basis": "physical"
+        },
+        {
+          "density": 0,
+          "knots": [
+            {
+              "u": 0,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ]
+            },
+            {
+              "u": 1,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "density": 0,
+          "knots": [
+            {
+              "u": 0,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ]
+            },
+            {
+              "u": 1,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "density": 0,
+          "knots": [
+            {
+              "u": 0,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ]
+            },
+            {
+              "u": 1,
+              "value": [
+                0,
+                0
+              ],
+              "incoming": [
+                0,
+                0
+              ],
+              "outgoing": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hatch-section-6",
+      "name": "Coluna traseira",
+      "t": 0.84,
+      "width": 1579,
+      "roof": 1380,
+      "shoulder": 1020,
+      "roofRatio": 0.72,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ]
+    },
+    {
+      "id": "hatch-section-7",
+      "name": "Traseira",
+      "t": 1,
+      "width": 1620,
+      "roof": 1080,
+      "shoulder": 950,
+      "roofRatio": 0.76,
+      "profileControls": [
+        {
+          "id": "roof-center",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "roof-edge",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "shoulder",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "widest",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "rocker",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        },
+        {
+          "id": "underbody",
+          "dy": 0,
+          "dz": 0,
+          "tension": 0,
+          "crease": true,
+          "roofInfluence": 1,
+          "crown": 0
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "architecture": "two-volume",
+    "enginePosition": "front",
+    "cabinStart": 0.28,
+    "cabinEnd": 0.94,
+    "volumes": {
+      "front": {
+        "width": 1,
+        "height": 1.15
+      },
+      "cabin": {
+        "width": 1,
+        "height": 0.93
+      },
+      "rear": {
+        "width": 1,
+        "height": 1
+      }
+    },
+    "volumeBezier": {
+      "cabin": {
+        "density": 0,
+        "knots": [
+          {
+            "u": 0,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              17.315125612662086,
+              0
+            ],
+            "outgoingU": 0.1777188577566752
+          },
+          {
+            "u": 0.5,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              2.8823077900478893,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ],
+            "incomingU": 0.3420235012502994,
+            "outgoingU": 0.6666666666666666
+          },
+          {
+            "u": 1,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ],
+            "incomingU": 0.8333333333333334
+          }
+        ]
+      }
+    }
+  },
+  "characterLines": [],
+  "frontOverhang": 671,
+  "surfaceTreatments": {
+    "roof-edge": {
+      "kind": "integrated",
+      "width": 100
+    },
+    "widest": {
+      "kind": "marked",
+      "width": 80
+    },
+    "rocker": {
+      "kind": "marked",
+      "width": 80
+    },
+    "shoulder": {
+      "kind": "marked",
+      "width": 80
+    }
+  },
+  "transitionBezier": {
+    "width": {
+      "density": 0,
+      "knots": [
+        {
+          "u": 0,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            0
+          ],
+          "outgoing": [
+            10.8504132,
+            0
+          ],
+          "outgoingU": 0.16666666666666666
+        },
+        {
+          "u": 0.5,
+          "value": [
+            43.40165280367492,
+            0
+          ],
+          "incoming": [
+            43.40165280091873,
+            0
+          ],
+          "outgoing": [
+            43.40165280091873,
+            0
+          ],
+          "incomingU": 0.33333333333333337,
+          "outgoingU": 0.6666666666666666
+        },
+        {
+          "u": 1,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            147.31082948092626,
+            0
+          ],
+          "outgoing": [
+            0,
+            0
+          ],
+          "incomingU": 0.8597964088828292
+        }
+      ]
+    },
+    "shoulder": {
+      "density": 0,
+      "knots": [
+        {
+          "u": 0,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            0
+          ],
+          "outgoing": [
+            0,
+            0
+          ],
+          "outgoingU": 0.16666666666666666
+        },
+        {
+          "u": 0.5,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            4.923473302193173,
+            0
+          ],
+          "outgoing": [
+            -4.892612443817939,
+            0
+          ],
+          "incomingU": 0.33303729627744766,
+          "outgoingU": 0.6666996769978928
+        },
+        {
+          "u": 1,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            0
+          ],
+          "outgoing": [
+            0,
+            0
+          ],
+          "incomingU": 0.8333333333333334
+        }
+      ]
+    },
+    "roof": {
+      "density": 0,
+      "knots": [
+        {
+          "u": 0,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            0
+          ],
+          "outgoing": [
+            0,
+            0
+          ],
+          "outgoingU": 0.16666666666666666
+        },
+        {
+          "u": 0.5,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            -8.25493793005387,
+            0
+          ],
+          "outgoing": [
+            0,
+            0
+          ],
+          "incomingU": 0.3511627172195893,
+          "outgoingU": 0.6666666666666666
+        },
+        {
+          "u": 1,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            0
+          ],
+          "outgoing": [
+            0,
+            0
+          ],
+          "incomingU": 0.8333333333333334
+        }
+      ]
+    }
+  },
+  "endBezier": {
+    "front": {
+      "shoulder": {
+        "density": 0,
+        "knots": [
+          {
+            "u": 0,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              60.917403921044524,
+              -14.960766606663242
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "outgoingU": 0.08687905528196371
+          },
+          {
+            "u": 0.25,
+            "value": [
+              80.03243405517787,
+              -29.17834758200255
+            ],
+            "incoming": [
+              55.91873930606721,
+              -29.178347582002573
+            ],
+            "outgoing": [
+              79.06009561379447,
+              -29.17834758200255
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 5.684341886080802e-14,
+              "outgoing": 0
+            },
+            "incomingU": 0.13393803940504334,
+            "outgoingU": 0.3333333333333335
+          },
+          {
+            "u": 0.5,
+            "value": [
+              83.63161677309154,
+              -34.184822615900615
+            ],
+            "incoming": [
+              83.63161679327288,
+              -34.184822615900615
+            ],
+            "outgoing": [
+              83.63161679327288,
+              -34.184822615900615
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "incomingU": 0.4166666666666665,
+            "outgoingU": 0.5833333333333335
+          },
+          {
+            "u": 0.75,
+            "value": [
+              80.03243405517787,
+              -29.17834758200255
+            ],
+            "incoming": [
+              79.06009561379447,
+              -29.17834758200255
+            ],
+            "outgoing": [
+              55.91873930606721,
+              -29.178347582002573
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": -5.684341886080802e-14
+            },
+            "incomingU": 0.6666666666666665,
+            "outgoingU": 0.8660619605949567
+          },
+          {
+            "u": 1,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              60.917403921044524,
+              -14.960766606663242
+            ],
+            "outgoing": [
+              0,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "incomingU": 0.9131209447180363
+          }
+        ],
+        "basis": "physical"
+      },
+      "widest": {
+        "density": 0,
+        "knots": [
+          {
+            "u": 0,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              74.0169501071802,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": -56.51214113390864
+            },
+            "outgoingU": 0.0625
+          },
+          {
+            "u": 0.25,
+            "value": [
+              137.29455861440783,
+              0
+            ],
+            "incoming": [
+              128.08869050360195,
+              0
+            ],
+            "outgoing": [
+              146.50042677860196,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 2.842170943040401e-14,
+              "outgoing": -2.842170943040401e-14
+            },
+            "incomingU": 0.16666666666666663,
+            "outgoingU": 0.33333333333333337
+          },
+          {
+            "u": 0.5,
+            "value": [
+              170.8099106465279,
+              0
+            ],
+            "incoming": [
+              170.80991061163198,
+              0
+            ],
+            "outgoing": [
+              170.80991061163198,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "incomingU": 0.4166666666666665,
+            "outgoingU": 0.5833333333333335
+          },
+          {
+            "u": 0.75,
+            "value": [
+              137.29455861440783,
+              0
+            ],
+            "incoming": [
+              146.50042677860196,
+              0
+            ],
+            "outgoing": [
+              128.08869050360195,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 2.842170943040401e-14,
+              "outgoing": -2.842170943040401e-14
+            },
+            "incomingU": 0.6666666666666666,
+            "outgoingU": 0.8333333333333334
+          },
+          {
+            "u": 1,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              74.0169501071802,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 56.51214113390864,
+              "outgoing": 0
+            },
+            "incomingU": 0.9375
+          }
+        ],
+        "basis": "physical"
+      },
+      "roof-edge": {
+        "density": 0,
+        "knots": [
+          {
+            "u": 0,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              57.236382820879726,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "outgoingU": 0.11075702826887122
+          },
+          {
+            "u": 0.25,
+            "value": [
+              57.28032604270152,
+              -19.980912075046376
+            ],
+            "incoming": [
+              61.15187076260653,
+              -19.980912075046376
+            ],
+            "outgoing": [
+              53.40878128760653,
+              -19.980912075046376
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "incomingU": 0.16666666666666674,
+            "outgoingU": 0.33333333333333326
+          },
+          {
+            "u": 0.5,
+            "value": [
+              74.18989828476151,
+              -14.788777905265333
+            ],
+            "incoming": [
+              74.18989826639768,
+              -14.788777905265333
+            ],
+            "outgoing": [
+              74.18989826639768,
+              -14.788777905265333
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "incomingU": 0.4166666666666665,
+            "outgoingU": 0.5833333333333335
+          },
+          {
+            "u": 0.75,
+            "value": [
+              57.28032604270152,
+              -19.980912075046376
+            ],
+            "incoming": [
+              53.40878128760653,
+              -19.980912075046376
+            ],
+            "outgoing": [
+              61.15187076260653,
+              -19.980912075046376
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "incomingU": 0.6666666666666667,
+            "outgoingU": 0.8333333333333333
+          },
+          {
+            "u": 1,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              57.236382820879726,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "incomingU": 0.8892429717311288
+          }
+        ],
+        "basis": "physical"
+      },
+      "rocker": {
+        "density": 0,
+        "knots": [
+          {
+            "u": 0,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              62.54755542724388,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 5.684341886080802e-14
+            },
+            "outgoingU": 0.14114622913606206
+          },
+          {
+            "u": 0.25,
+            "value": [
+              74.3445649826458,
+              0
+            ],
+            "incoming": [
+              70.34441440940296,
+              0
+            ],
+            "outgoing": [
+              78.34471555940294,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "incomingU": 0.16666666666666669,
+            "outgoingU": 0.33333333333333326
+          },
+          {
+            "u": 0.5,
+            "value": [
+              107.30017005869968,
+              0
+            ],
+            "incoming": [
+              107.30017002196809,
+              0
+            ],
+            "outgoing": [
+              107.30017002196809,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "incomingU": 0.4166666666666665,
+            "outgoingU": 0.5833333333333335
+          },
+          {
+            "u": 0.75,
+            "value": [
+              74.3445649826458,
+              0
+            ],
+            "incoming": [
+              78.34471555940294,
+              0
+            ],
+            "outgoing": [
+              70.34441440940296,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "incomingU": 0.6666666666666667,
+            "outgoingU": 0.8333333333333333
+          },
+          {
+            "u": 1,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              62.54755542724388,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": -5.684341886080802e-14,
+              "outgoing": 0
+            },
+            "incomingU": 0.8588537708639379
+          }
+        ],
+        "basis": "physical"
+      },
+      "underbody": {
+        "density": 0,
+        "knots": [
+          {
+            "u": 0,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ],
+            "outgoingU": 0.08333333333333333
+          },
+          {
+            "u": 0.25,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ],
+            "incomingU": 0.16666666666666669,
+            "outgoingU": 0.3333333333333333
+          },
+          {
+            "u": 0.5,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ],
+            "incomingU": 0.4166666666666667,
+            "outgoingU": 0.5833333333333334
+          },
+          {
+            "u": 0.75,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ],
+            "incomingU": 0.6666666666666666,
+            "outgoingU": 0.8333333333333334
+          },
+          {
+            "u": 1,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ],
+            "incomingU": 0.9166666666666666
+          }
+        ]
+      }
+    },
+    "rear": {
+      "shoulder": {
+        "density": 0,
+        "knots": [
+          {
+            "u": 0,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              26.363419829090095,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": -2.842170943040401e-14
+            },
+            "outgoingU": 0.08532732150344592
+          },
+          {
+            "u": 0.25,
+            "value": [
+              77.55348069512593,
+              0
+            ],
+            "incoming": [
+              76.61424249878148,
+              0
+            ],
+            "outgoing": [
+              78.49271889878149,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "incomingU": 0.16666666666666669,
+            "outgoingU": 0.3333333333333333
+          },
+          {
+            "u": 0.5,
+            "value": [
+              85.18053456049802,
+              0
+            ],
+            "incoming": [
+              85.18053459012451,
+              0
+            ],
+            "outgoing": [
+              85.18053459012451,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "incomingU": 0.4166666666666667,
+            "outgoingU": 0.5833333333333334
+          },
+          {
+            "u": 0.75,
+            "value": [
+              77.55348069512593,
+              0
+            ],
+            "incoming": [
+              78.49271889878149,
+              0
+            ],
+            "outgoing": [
+              76.61424249878148,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "incomingU": 0.6666666666666666,
+            "outgoingU": 0.8333333333333334
+          },
+          {
+            "u": 1,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              26.363419829090095,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 2.842170943040401e-14,
+              "outgoing": 0
+            },
+            "incomingU": 0.914672678496554
+          }
+        ],
+        "basis": "physical"
+      },
+      "widest": {
+        "density": 0,
+        "knots": [
+          {
+            "u": 0,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              44.67474655251295,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "outgoingU": 0.07619123697516367
+          },
+          {
+            "u": 0.25,
+            "value": [
+              104.99561129077802,
+              0
+            ],
+            "incoming": [
+              111.0578431476945,
+              0
+            ],
+            "outgoing": [
+              98.9333794476945,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "incomingU": 0.16666666666666669,
+            "outgoingU": 0.3333333333333333
+          },
+          {
+            "u": 0.5,
+            "value": [
+              94.67520510121767,
+              0
+            ],
+            "incoming": [
+              94.67520510030442,
+              0
+            ],
+            "outgoing": [
+              94.67520510030442,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "incomingU": 0.41666666666666663,
+            "outgoingU": 0.5833333333333334
+          },
+          {
+            "u": 0.75,
+            "value": [
+              104.99561129077802,
+              0
+            ],
+            "incoming": [
+              98.9333794476945,
+              0
+            ],
+            "outgoing": [
+              111.0578431476945,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "incomingU": 0.6666666666666666,
+            "outgoingU": 0.8333333333333334
+          },
+          {
+            "u": 1,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              44.67474655251295,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "incomingU": 0.9238087630248363
+          }
+        ],
+        "basis": "physical"
+      },
+      "roof-edge": {
+        "density": 0,
+        "knots": [
+          {
+            "u": 0,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ],
+            "outgoingU": 0.08333333333333333
+          },
+          {
+            "u": 0.25,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ],
+            "incomingU": 0.16666666666666669,
+            "outgoingU": 0.3333333333333333
+          },
+          {
+            "u": 0.5,
+            "value": [
+              0,
+              7.5938120513079355
+            ],
+            "incoming": [
+              0,
+              7.5938120513079355
+            ],
+            "outgoing": [
+              0,
+              7.5938120513079355
+            ],
+            "incomingU": 0.4166666666666665,
+            "outgoingU": 0.5833333333333335
+          },
+          {
+            "u": 0.75,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ],
+            "incomingU": 0.6666666666666666,
+            "outgoingU": 0.8333333333333334
+          },
+          {
+            "u": 1,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ],
+            "incomingU": 0.9166666666666666
+          }
+        ]
+      },
+      "rocker": {
+        "density": 0,
+        "knots": [
+          {
+            "u": 0,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              176.52059205920818,
+              19.673717932154204
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "outgoingU": 0.09380265434860033
+          },
+          {
+            "u": 0.25,
+            "value": [
+              69.62374379691005,
+              0
+            ],
+            "incoming": [
+              65.33947529922752,
+              0
+            ],
+            "outgoing": [
+              73.90801229922751,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "incomingU": 0.16666666666666669,
+            "outgoingU": 0.3333333333333333
+          },
+          {
+            "u": 0.5,
+            "value": [
+              88.3390060464742,
+              0
+            ],
+            "incoming": [
+              88.33900601161855,
+              0
+            ],
+            "outgoing": [
+              88.33900601161855,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "incomingU": 0.4166666666666667,
+            "outgoingU": 0.5833333333333334
+          },
+          {
+            "u": 0.75,
+            "value": [
+              69.62374379691005,
+              0
+            ],
+            "incoming": [
+              73.90801229922751,
+              0
+            ],
+            "outgoing": [
+              65.33947529922752,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "incomingU": 0.6666666666666666,
+            "outgoingU": 0.8333333333333334
+          },
+          {
+            "u": 1,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              176.52059205920818,
+              19.673717932154204
+            ],
+            "outgoing": [
+              0,
+              0
+            ],
+            "axial": {
+              "value": 0,
+              "incoming": 0,
+              "outgoing": 0
+            },
+            "incomingU": 0.9061973456513996
+          }
+        ],
+        "basis": "physical"
+      },
+      "underbody": {
+        "density": 0,
+        "knots": [
+          {
+            "u": 0,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ],
+            "outgoingU": 0.08333333333333333
+          },
+          {
+            "u": 0.25,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ],
+            "incomingU": 0.16666666666666669,
+            "outgoingU": 0.3333333333333333
+          },
+          {
+            "u": 0.5,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ],
+            "incomingU": 0.4166666666666667,
+            "outgoingU": 0.5833333333333334
+          },
+          {
+            "u": 0.75,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ],
+            "incomingU": 0.6666666666666666,
+            "outgoingU": 0.8333333333333334
+          },
+          {
+            "u": 1,
+            "value": [
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0
+            ],
+            "outgoing": [
+              0,
+              0
+            ],
+            "incomingU": 0.9166666666666666
+          }
+        ]
+      }
+    }
+  },
+  "endFlow": {
+    "front": 1,
+    "rear": 1
+  },
+  "endCaps": {
+    "front": {
+      "roof-edge": 90,
+      "shoulder": 120,
+      "widest": 140,
+      "rocker": 120,
+      "underbody": 90
+    },
+    "rear": {
+      "roof-edge": 70,
+      "shoulder": 100,
+      "widest": 120,
+      "rocker": 100,
+      "underbody": 70
+    }
+  },
+  "designBezier": {
+    "roof-center": {
+      "density": 0,
+      "knots": [
+        {
+          "u": 0,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            0
+          ],
+          "outgoing": [
+            -16.32035085,
+            0
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": 0,
+            "outgoing": 38.5623227
+          },
+          "outgoingU": 0.06666666666666667
+        },
+        {
+          "u": 0.2,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            -38.1153159,
+            0
+          ],
+          "outgoing": [
+            38.1153159,
+            0
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": -17.9436346,
+            "outgoing": 17.9436346
+          },
+          "incomingU": 0.13333333333333336,
+          "outgoingU": 0.26666666666666666
+        },
+        {
+          "u": 0.4,
+          "value": [
+            25.302754581359295,
+            0
+          ],
+          "incoming": [
+            218.80017341923394,
+            0
+          ],
+          "outgoing": [
+            -210.46611195650573,
+            0
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": -2.842170943040401e-14,
+            "outgoing": -3.907985046680551e-14
+          },
+          "incomingU": 0.3363969128995299,
+          "outgoingU": 0.4766739433076017
+        },
+        {
+          "u": 0.6,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            2.726232225,
+            0
+          ],
+          "outgoing": [
+            -2.726232225,
+            0
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": 0,
+            "outgoing": 0
+          },
+          "incomingU": 0.5333333333333333,
+          "outgoingU": 0.6666666666666666
+        },
+        {
+          "u": 0.8,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            -8.66969565,
+            0
+          ],
+          "outgoing": [
+            8.66969565,
+            0
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": -11.163173,
+            "outgoing": 11.163173
+          },
+          "incomingU": 0.7333333333333334,
+          "outgoingU": 0.8666666666666667
+        },
+        {
+          "u": 1,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0.309737925,
+            0
+          ],
+          "outgoing": [
+            0,
+            0
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": -23.3333306,
+            "outgoing": 0
+          },
+          "incomingU": 0.9333333333333333
+        }
+      ],
+      "basis": "physical"
+    },
+    "shoulder": {
+      "density": 0,
+      "knots": [
+        {
+          "u": 0,
+          "value": [
+            139.90582817224117,
+            -191.25044693513962
+          ],
+          "incoming": [
+            139.90582817224117,
+            -191.25044693513962
+          ],
+          "outgoing": [
+            171.9595535172234,
+            -25.163954575421144
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": 0,
+            "outgoing": 0
+          },
+          "outgoingU": 0.04034086129722952
+        },
+        {
+          "u": 0.2,
+          "value": [
+            80.35843450272318,
+            -41.70639236508123
+          ],
+          "incoming": [
+            168.86442770235138,
+            -51.68182735361439
+          ],
+          "outgoing": [
+            1.0763173630320857,
+            -31.59176837167037
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": 0,
+            "outgoing": 5.684341886080802e-14
+          },
+          "incomingU": 0.12654740919943472,
+          "outgoingU": 0.26340304372901335
+        },
+        {
+          "u": 0.4,
+          "value": [
+            0,
+            -21.844648099600136
+          ],
+          "incoming": [
+            7.748905860147833,
+            -29.524988795881463
+          ],
+          "outgoing": [
+            -7.786967388104419,
+            -13.710272519988399
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": 0,
+            "outgoing": 2.1316282072803006e-14
+          },
+          "incomingU": 0.3333427940707075,
+          "outgoingU": 0.47035006684928604
+        },
+        {
+          "u": 0.6,
+          "value": [
+            0,
+            -22.149487450808465
+          ],
+          "incoming": [
+            0.09068903340697035,
+            -20.178237590859894
+          ],
+          "outgoing": [
+            -0.09059963625265824,
+            -24.071668193588135
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": 1.4210854715202004e-14,
+            "outgoing": 2.842170943040401e-14
+          },
+          "incomingU": 0.5327077218247065,
+          "outgoingU": 0.666691634972551
+        },
+        {
+          "u": 0.8,
+          "value": [
+            0,
+            -12.245160081737936
+          ],
+          "incoming": [
+            2.727999975,
+            -14.767820120434484
+          ],
+          "outgoing": [
+            -2.727999975,
+            -9.722500070434485
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": 1.3557912,
+            "outgoing": -1.3557912
+          },
+          "incomingU": 0.7333333333333334,
+          "outgoingU": 0.8666666666666667
+        },
+        {
+          "u": 1,
+          "value": [
+            -55.218007877282844,
+            -99.72040440594208
+          ],
+          "incoming": [
+            -52.789836369935095,
+            -52.171530775426746
+          ],
+          "outgoing": [
+            -55.218007877282844,
+            -99.72040440594208
+          ],
+          "axial": {
+            "value": -8.092331747195924,
+            "incoming": -6.069248786798972,
+            "outgoing": -8.092331747195924
+          },
+          "incomingU": 0.9392764612953893
+        }
+      ],
+      "basis": "physical"
+    },
+    "widest": {
+      "density": 0,
+      "knots": [
+        {
+          "u": 0,
+          "value": [
+            -136.9188222229302,
+            0
+          ],
+          "incoming": [
+            -136.9188222229302,
+            0
+          ],
+          "outgoing": [
+            -73.08719085495659,
+            14.285199931591592
+          ],
+          "axial": {
+            "value": 131.53204690785606,
+            "incoming": 131.53204690785606,
+            "outgoing": 113.46001845327487
+          },
+          "outgoingU": 0.03213699188542876
+        },
+        {
+          "u": 0.19664847157553503,
+          "value": [
+            185.7595347440963,
+            0.6645548951100864
+          ],
+          "incoming": [
+            374.73825343800206,
+            -25.809685817365676
+          ],
+          "outgoing": [
+            88.23611797194712,
+            14.413006291121064
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": 9.535682025000142,
+            "outgoing": -9.860719949999975
+          },
+          "incomingU": 0.043802541469227935,
+          "outgoingU": 0.2757343835954508
+        },
+        {
+          "u": 0.4,
+          "value": [
+            -411.6315678097199,
+            -31.904946663000715
+          ],
+          "incoming": [
+            -407.5339318282151,
+            -38.91284034511324
+          ],
+          "outgoing": [
+            -414.2227144641842,
+            -25.503973204503406
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": 2.842170943040401e-14,
+            "outgoing": -1.5631940186722204e-13
+          },
+          "incomingU": 0.3123850757346072,
+          "outgoingU": 0.4666697774004192
+        },
+        {
+          "u": 0.6,
+          "value": [
+            -419.1843232512711,
+            -49.993256181267725
+          ],
+          "incoming": [
+            -419.8084624878178,
+            -49.53259245626772
+          ],
+          "outgoing": [
+            -418.5601840128178,
+            -50.45391990626773
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": 2.2737367544323206e-13,
+            "outgoing": -2.2737367544323206e-13
+          },
+          "incomingU": 0.5333333333333332,
+          "outgoingU": 0.6666666666666667
+        },
+        {
+          "u": 0.8,
+          "value": [
+            140.2414748543772,
+            29.94938970543558
+          ],
+          "incoming": [
+            145.30109592591413,
+            20.1085281358599
+          ],
+          "outgoing": [
+            143.79511013796434,
+            83.34717250726942
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": -0.7119215543756354,
+            "outgoing": -4.547473508864641e-13
+          },
+          "incomingU": 0.7044553738492094,
+          "outgoingU": 0.976386702842775
+        },
+        {
+          "u": 1,
+          "value": [
+            -75.35403578038472,
+            -49.6922680009493
+          ],
+          "incoming": [
+            -20.10682697972993,
+            -7.780800328961163
+          ],
+          "outgoing": [
+            -75.35403578038472,
+            -49.6922680009493
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": 0,
+            "outgoing": 0
+          },
+          "incomingU": 0.959241886319454
+        }
+      ],
+      "basis": "physical"
+    },
+    "roof-edge": {
+      "density": 0,
+      "knots": [
+        {
+          "u": 0,
+          "value": [
+            60.94715816699727,
+            -102.62667451025129
+          ],
+          "incoming": [
+            60.94715816699727,
+            -102.62667451025129
+          ],
+          "outgoing": [
+            78.86207732681248,
+            53.61532796607651
+          ],
+          "axial": {
+            "value": 107.98330151842438,
+            "incoming": 107.98330151842438,
+            "outgoing": 79.06078631842456
+          },
+          "outgoingU": 0.050126036855862116
+        },
+        {
+          "u": 0.2,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            7.3962103500000005,
+            -13.603455075000001
+          ],
+          "outgoing": [
+            -7.3962103500000005,
+            13.603455075000001
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": 17.9437684,
+            "outgoing": -17.9437684
+          },
+          "incomingU": 0.13333333333333336,
+          "outgoingU": 0.26666666666666666
+        },
+        {
+          "u": 0.4,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            5.677048425000001,
+            -3.364003725
+          ],
+          "outgoing": [
+            -5.677048425000001,
+            3.364003725
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": -0.0004486,
+            "outgoing": 0.0004486
+          },
+          "incomingU": 0.33333333333333337,
+          "outgoingU": 0.4666666666666667
+        },
+        {
+          "u": 0.6,
+          "value": [
+            -17.94482099935294,
+            0
+          ],
+          "incoming": [
+            -17.898737500208906,
+            3.0708015089013703
+          ],
+          "outgoing": [
+            -17.988664615155546,
+            -3.0727685856392544
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": -0.00020932499999289458,
+            "outgoing": 0.000209325
+          },
+          "incomingU": 0.5324796450178797,
+          "outgoingU": 0.6666669324452061
+        },
+        {
+          "u": 0.8,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            -6.688083600000001,
+            3.2288892
+          ],
+          "outgoing": [
+            6.688083600000001,
+            -3.2288892
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": 1.7007081,
+            "outgoing": -1.7007081
+          },
+          "incomingU": 0.7333333333333334,
+          "outgoingU": 0.8666666666666667
+        },
+        {
+          "u": 1,
+          "value": [
+            -99.45442165952227,
+            -145.41858387342245
+          ],
+          "incoming": [
+            -29.076517092578797,
+            -87.23598018862731
+          ],
+          "outgoing": [
+            -99.45442165952227,
+            -145.41858387342245
+          ],
+          "axial": {
+            "value": 58.93089525859586,
+            "incoming": 61.69862576464902,
+            "outgoing": 58.93089525859586
+          },
+          "incomingU": 0.9447670417201625
+        }
+      ],
+      "basis": "physical"
+    },
+    "rocker": {
+      "density": 0,
+      "knots": [
+        {
+          "u": 0,
+          "value": [
+            0,
+            -63.149413967830924
+          ],
+          "incoming": [
+            0,
+            -63.149413967830924
+          ],
+          "outgoing": [
+            11.935569675,
+            -91.79700436783092
+          ],
+          "axial": {
+            "value": 100.99590315233486,
+            "incoming": 100.99590315233486,
+            "outgoing": 100.99590315233486
+          },
+          "outgoingU": 0.06666666666666667
+        },
+        {
+          "u": 0.2,
+          "value": [
+            47.74227855374261,
+            0
+          ],
+          "incoming": [
+            47.74227858843565,
+            -10.300259775
+          ],
+          "outgoing": [
+            47.74227858843565,
+            10.300259775
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": 0,
+            "outgoing": 0
+          },
+          "incomingU": 0.13333333333333336,
+          "outgoingU": 0.26666666666666666
+        },
+        {
+          "u": 0.4,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            -5.620043475
+          ],
+          "outgoing": [
+            0,
+            5.620043475
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": 0,
+            "outgoing": 0
+          },
+          "incomingU": 0.33333333333333337,
+          "outgoingU": 0.4666666666666667
+        },
+        {
+          "u": 0.6,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            0.3659928
+          ],
+          "outgoing": [
+            0,
+            -0.3659928
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": 0,
+            "outgoing": 0
+          },
+          "incomingU": 0.5333333333333333,
+          "outgoingU": 0.6666666666666666
+        },
+        {
+          "u": 0.8,
+          "value": [
+            33.78110429600065,
+            59.5957595240983
+          ],
+          "incoming": [
+            33.78110429900016,
+            54.2637469672336
+          ],
+          "outgoing": [
+            33.78110429900016,
+            64.9277720422336
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": 22.4602939,
+            "outgoing": -22.4602939
+          },
+          "incomingU": 0.7333333333333334,
+          "outgoingU": 0.8666666666666667
+        },
+        {
+          "u": 1,
+          "value": [
+            1.1368683772161603e-13,
+            -81.8129606893176
+          ],
+          "incoming": [
+            8.445276075000095,
+            -13.802742728210774
+          ],
+          "outgoing": [
+            1.1368683772161603e-13,
+            -81.8129606893176
+          ],
+          "axial": {
+            "value": -123.99513725833611,
+            "incoming": -92.99635291458412,
+            "outgoing": -123.99513725833611
+          },
+          "incomingU": 0.9472379312856246
+        }
+      ],
+      "basis": "physical"
+    },
+    "underbody": {
+      "density": 0,
+      "knots": [
+        {
+          "u": 0,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            0
+          ],
+          "outgoing": [
+            0,
+            -19.809504
+          ],
+          "axial": {
+            "value": 108.4856615731713,
+            "incoming": 108.4856615731713,
+            "outgoing": 108.4856615731713
+          },
+          "outgoingU": 0.06666666666666667
+        },
+        {
+          "u": 0.2,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            -7.12252005
+          ],
+          "outgoing": [
+            0,
+            7.12252005
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": 0,
+            "outgoing": 0
+          },
+          "incomingU": 0.13333333333333336,
+          "outgoingU": 0.26666666666666666
+        },
+        {
+          "u": 0.4,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            -3.8862002999999996
+          ],
+          "outgoing": [
+            0,
+            3.8862002999999996
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": 0,
+            "outgoing": 0
+          },
+          "incomingU": 0.33333333333333337,
+          "outgoingU": 0.4666666666666667
+        },
+        {
+          "u": 0.6,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            0.299431425
+          ],
+          "outgoing": [
+            0,
+            -0.299431425
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": 0,
+            "outgoing": 0
+          },
+          "incomingU": 0.5333333333333333,
+          "outgoingU": 0.6666666666666666
+        },
+        {
+          "u": 0.8,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            -15.2779308
+          ],
+          "outgoing": [
+            0,
+            15.2779308
+          ],
+          "axial": {
+            "value": 0,
+            "incoming": 21.9803835,
+            "outgoing": -21.9803835
+          },
+          "incomingU": 0.7333333333333334,
+          "outgoingU": 0.8666666666666667
+        },
+        {
+          "u": 1,
+          "value": [
+            0,
+            0
+          ],
+          "incoming": [
+            0,
+            2.624977425
+          ],
+          "outgoing": [
+            0,
+            0
+          ],
+          "axial": {
+            "value": -121.55322913265908,
+            "incoming": -91.16492185816477,
+            "outgoing": -121.55322913265908
+          },
+          "incomingU": 0.9333333333333333
+        }
+      ],
+      "basis": "physical"
+    }
+  }
+}

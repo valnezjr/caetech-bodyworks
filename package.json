@@ -1,6 +1,6 @@
 {
   "name": "caetech-bodyworks",
-  "version": "0.3.0",
+  "version": "0.8.0",
   "private": true,
   "description": "Laboratório desktop de carrocerias paramétricas Caetech",
   "type": "module",
@@ -9,11 +9,39 @@
     "dev": "node scripts/dev.mjs",
     "dev:web": "vite --host 127.0.0.1",
     "start": "electron .",
+    "preview": "electron . --preview",
     "check": "tsc --noEmit && node --check electron/main.cjs && node --check electron/preload.cjs && node --check electron/bridge.cjs",
-    "test": "node --test tests/core.test.ts tests/files.test.cjs tests/bridge.test.cjs",
+    "test": "node --test --test-concurrency=2 tests/assembly-model.test.ts tests/modular-body.test.ts tests/supercar.test.ts tests/overlay-contract.test.cjs tests/visual-language.test.ts tests/surface-loops.test.ts tests/lmh-body.test.ts tests/wheel-shoulder.test.ts tests/wheel-performance.test.ts tests/wheel-canvas.test.ts tests/window-seal.test.ts tests/refine-body.test.ts tests/auto-windows.test.ts tests/line-flow.test.ts tests/side-windows.test.ts tests/wheel-design.test.ts tests/surface-treatment.test.ts tests/canvas.test.ts tests/bezier.test.ts tests/core.test.ts tests/files.test.cjs tests/bridge.test.cjs",
+    "test:body": "node --test tests/assembly-model.test.ts && node tests/guided-body-ui.mjs",
+    "test:modules": "node --test tests/modular-body.test.ts && node tests/modular-body-ui.mjs",
+    "test:wheels": "node tests/wheel-design-ui.mjs",
+    "test:supercar": "node tests/supercar-ui.mjs",
+    "test:greenhouse-junction": "node tests/greenhouse-junction-ui.mjs",
+    "test:rear-windshield": "node tests/rear-windshield-ui.mjs",
+    "test:visual-language": "node tests/visual-language-ui.mjs",
+    "test:surface-orbit": "node tests/surface-orbit-ui.mjs",
+    "test:surface-cuts": "node tests/surface-cuts-ui.mjs",
+    "test:surface-rounding": "node tests/surface-rounding-visual.mjs",
+    "test:lmh-cockpit": "node tests/lmh-cockpit-ui.mjs",
+    "test:lmh-windows": "node tests/lmh-window-close.mjs",
+    "test:wheel-shoulder": "node tests/wheel-shoulder-ui.mjs",
+    "test:wheel-integration": "node tests/wheel-integration-ui.mjs",
+    "test:wheel-performance": "node tests/wheel-performance-ui.mjs",
+    "test:wheel-sliders": "node tests/wheel-sliders-native.mjs",
+    "test:planes": "node tests/bezier-planes-ui.mjs",
     "test:ui": "node tests/ui.mjs",
+    "test:loading": "node tests/loading-ui.mjs",
+    "test:windows": "node tests/side-windows-ui.mjs",
+    "test:windows-native": "node tests/windows-native.mjs",
+    "test:auto-windows": "node tests/auto-windows-ui.mjs",
+    "test:refine-body": "node tests/refine-body-ui.mjs",
+    "test:window-seal": "node tests/window-seal-ui.mjs",
+    "test:layers": "node tests/layers-ui.mjs",
+    "test:curves": "node tests/bezier-ui.mjs",
     "test:desktop": "node tests/desktop.mjs",
-    "build": "vite build"
+    "test:native-modeling": "node tests/native-modeling.mjs",
+    "build": "vite build",
+    "test:wheel-canvas": "node tests/wheel-canvas-ui.mjs"
   },
   "dependencies": {
     "mothership-ds": "file:vendor/mothership-ds-2.0.0.tgz",
@@ -30,5 +58,11 @@
     "electron": "45.5.0",
     "typescript": "7.0.2",
     "vite": "8.4.0"
+  },
+  "license": "MIT",
+  "author": "Valnez Júnior — Mothership Studios",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/valnezjr/caetech-bodyworks.git"
   }
 }
