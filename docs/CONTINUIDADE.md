@@ -1,5 +1,12 @@
 # Passagem do projeto · 10/12/2026
 
+## Publicação
+
+Snapshot público publicado em 10/12/2026, commit `1802c51`, sob MIT:
+https://github.com/valnezjr/caetech-bodyworks . O checklist abaixo documenta o processo;
+a ausência de remoto/commit descrita no ponto de partida é o estado anterior à entrega.
+Instalação em clone limpo ainda não foi validada.
+
 ## Ponto de partida
 
 O autor está repassando o protótipo para amigos continuarem se quiserem, pois o

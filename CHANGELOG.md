@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-10 · snapshot público de continuidade
+
+Publicado no GitHub: commit `1802c51`, branch main,
+https://github.com/valnezjr/caetech-bodyworks . Primeira base pública identificada.
+Inclui o trabalho local acumulado descrito abaixo; essas entradas permanecem como
+histórico das etapas, não como novas releases separadas. Sem nova versão semântica.
+Licença MIT com copyright de Valnez Júnior — Mothership Studios, README com captura,
+cinco skills e processos de desenvolvimento. Check/build e verificação documental
+locais passaram; suíte geral, UI e instalação em clone limpo não repetidas na entrega.
+Sem instalador ou compatibilidade Automation certificada.
+
 ## 2026-12-10 · documentação de passagem — revisão local
 
 Base publicada não identificada; HEAD local `720a8c6`, sem remoto configurado.

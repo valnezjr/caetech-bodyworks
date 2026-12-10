@@ -1,5 +1,13 @@
 # Progresso
 
+## Snapshot publicado · 2026-12-10
+
+Commit `1802c51` enviado com sucesso para origin/main em
+https://github.com/valnezjr/caetech-bodyworks (público, MIT). Inclui fontes, testes,
+exemplos, vendor, documentação e cinco skills; gerados locais ficaram fora.
+Este registro sucede os estados de preparação e ausência de remoto abaixo.
+Sem nova validação funcional; clone limpo continua pendente.
+
 ## Licença e preparação pública · 2026-12-10
 
 Autor autorizou MIT com créditos e repositório público. LICENSE inclui copyright

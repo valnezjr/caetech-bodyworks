@@ -1,6 +1,7 @@
 # Bodyworks · passagem do projeto · 10/12/2026
 
-Preparação local, ainda sem publicação.
+Snapshot público de continuidade publicado em 10/12/2026 (`1802c51`).
+https://github.com/valnezjr/caetech-bodyworks
 
 **Para quem quiser continuar**
 - Instruções de instalação e primeiro uso revisadas.
